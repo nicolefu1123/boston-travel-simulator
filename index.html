@@ -4,125 +4,58 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- PUT A TITLE IN HERE -->
     <title>One Day in Boston</title>
-    <!-- PUT A DESCRIPTION IN HERE -->
     <meta name="description" content="describe content of the page here...." />
-    <!-- LINK TO NORMALIZE (FOR CONSISTENCY) -->
     <link rel="stylesheet" href="styles/normalize.css" />
-    <!-- LINK TO ANY FRAMEWORK STYLES HERE-->
-    
-    <!-- LINK TO YOUR STYLES -->
     <link rel="stylesheet" href="styles/styles.css" />
-    <!-- LINK TO EXTERNAL JS LIBRARIES HERE -->
-    <!-- LINK TO YOUR JS HERE. NOTE THE DEFER ATTRIBUTE. -->
     <script src="scripts/scripts.js" defer></script>
   </head>
   <body>
-    <!-- YOUR HTML GOES HERE -->
       <main class="app">
         <header class="topbar">
-      <a class="brand" href="index.html">
-        ONE DAY<br>
-        <span>IN BOSTON</span>
-      </a>
-
-      <span
-        id="traveler-label"
-        class="traveler-label"
-      >
-      </span>
-    </header>
+          <a class="brand" href="index.html">
+            ONE DAY<br>
+            <span>IN BOSTON</span>
+         </a>
+        <span id="traveler-label" class="traveler-label">CHOOSE YOUR TRAVELER</span>
+       </header>
 
     <section id="welcome" class="welcome">
       <div class="welcome-heading">
         <p class="label">BOSTON TRAVEL SIMULATOR</p>
-
         <h1>One day in Boston</h1>
-
-        <p>
-          Choose a traveler, explore the city, and return on time.
-        </p>
+        <p>Choose a traveler, explore the city, and return on time.</p>
       </div>
 
-      <div
-        id="characters"
-        class="characters"
-        aria-label="Choose your traveler"
-      >
-        <button
-          class="character choice selected"
-          data-character="student"
-          aria-pressed="true"
-        >
-          <span
-            class="character-icon person"
-            aria-hidden="true"
-          ></span>
-
+      <div id="characters" class="characters">
+        <button class="character choice selected" data-character="student">
+          <span class="character-icon person"></span>
           <h2>Student traveler</h2>
-
-          <p>
-            Limited budget.<br>
-            A full day to explore.
-          </p>
-
+          <p>Limited budget.<br>A full day to explore.</p>
           <strong>$85</strong>
-
           <small>09:00–21:00 · Return to hotel</small>
         </button>
 
-        <button
-          class="character choice"
-          data-character="friends"
-          aria-pressed="false"
-        >
-          <span
-            class="character-icon pair"
-            aria-hidden="true"
-          >▣ ▣</span>
-
+        <button class="character choice" data-character="friends">
+          <span class="character-icon pair">▣ ▣</span>
           <h2>Traveling with a friend</h2>
-
-          <p>
-            A shared budget.<br>
-            Different preferences.
-          </p>
-
+          <p>A shared budget.<br>Different preferences.</p>
           <strong>$150</strong>
-
           <small>09:00–21:00 · Return to hotel</small>
         </button>
 
-        <button
-          class="character choice"
-          data-character="business"
-          aria-pressed="false"
-        >
-          <span
-            class="character-icon"
-            aria-hidden="true"
-          >▤</span>
-
+        <button class="character choice" data-character="business">
+          <span class="character-icon">▤</span>
           <h2>Working professional</h2>
-
-          <p>
-            More budget.<br>
-            Limited free time.
-          </p>
-
+          <p>More budget.<br>Limited free time.</p>
           <strong>$220</strong>
-
           <small>12:00–18:00 · Logan Airport</small>
         </button>
       </div>
 
       <div class="start-row">
-        <p>
-          Reach 60% Discovery and arrive before your deadline<br>
-          with budget and energy remaining.
-        </p>
-
+        <p>Reach 60% Discovery and arrive before your deadline<br>
+          with budget and energy remaining.</p>
         <button id="start" class="workflow">
           Start your day
         </button>
@@ -130,21 +63,10 @@
     </section>
 
     <section id="game" class="game" hidden>
-      <section
-        class="resources"
-        aria-label="Resources"
-      >
+      <section class="resources" >
         <div>
           <h2>ENERGY</h2>
-          <div
-            id="energy"
-            class="energy"
-            role="meter"
-            aria-label="Energy"
-            aria-valuemin="0"
-            aria-valuemax="100"
-            aria-valuenow="80"
-          >
+          <div id="energy" class="energy">
             <i></i>
             <i></i>
             <i></i>
@@ -293,106 +215,50 @@
           <p id="personality-text"></p>
         </aside>
       </div>
-
-      <button id="replay" class="workflow">
-        Play again
-      </button>
+      <button id="replay" class="workflow">Play again</button>
     </section>
   </main>
 
-  <!-- 紧急事件弹窗 -->
-  <dialog
-    id="emergency"
-    aria-labelledby="event-title"
-  >
+ 
+  <dialog id="emergency" aria-labelledby="event-title">
     <p class="label">! UNEXPECTED EVENT</p>
-
-    <h2 id="event-title">
-      A squirrel took your snack.
-    </h2>
-
+    <h2 id="event-title">A squirrel took your snack.</h2>
     <p>It stops nearby. What do you do?</p>
-
     <div class="timer-label">
       <span>CHOOSE WITHIN 5 SECONDS</span>
       <span id="countdown">00:05</span>
     </div>
-
     <div class="timer-track">
       <div id="timer-fill"></div>
     </div>
-
     <div id="event-choices" class="choices">
-      <button
-        class="choice"
-        data-event="protect"
-      >
+      <button class="choice" data-event="protect">
         <span>Protect the rest</span>
         <span>$0</span>
       </button>
-
-      <button
-        class="choice"
-        data-event="photo"
-      >
+      <button class="choice" data-event="photo">
         <span>Take a photo</span>
         <span>$0</span>
       </button>
-
-      <button
-        class="choice"
-        data-event="buy"
-      >
+      <button class="choice" data-event="buy">
         <span>Buy another snack</span>
         <span>$8</span>
       </button>
     </div>
-
     <div class="timer-footer">
-      <span>
-        No choice: lose the snack and some energy.
-      </span>
-
-      <button
-        id="pause-timer"
-        class="text-button"
-      >
-        Pause timer
-      </button>
+      <span> No choice: lose the snack and some energy.</span>
+      <button id="pause-timer" class="text-button">Pause timer</button>
     </div>
   </dialog>
 
-  <!-- 返程确认弹窗 -->
-  <dialog
-    id="return-dialog"
-    aria-labelledby="return-title"
-  >
+  <dialog id="return-dialog" aria-labelledby="return-title">
     <p class="label">CONFIRM YOUR RETURN</p>
-
-    <h2 id="return-title">
-      Back to Hotel?
-    </h2>
-
+    <h2 id="return-title">Back to Hotel?</h2>
     <p id="return-description"></p>
-
-    <p>
-      Your final resources and trip result will be revealed on arrival.
-    </p>
-
+    <p>Your final resources and trip result will be revealed on arrival.</p>
     <div class="dialog-actions">
-      <button
-        id="cancel-return"
-        class="choice"
-      >
-        Stay here
-      </button>
-
-      <button
-        id="confirm-return"
-        class="workflow"
-      >
-        Back to Hotel
-      </button>
+      <button id="cancel-return" class="choice">Stay here</button>
+      <button id="confirm-return" class="workflow">Back to Hotel</button>
     </div>
   </dialog>
 </body>
