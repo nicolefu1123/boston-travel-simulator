@@ -1,11 +1,11 @@
 @font-face {
   font-family: Pixel;
-  src: url("assets/VT323-Regular.ttf");
+  src: url("../assets/fonts/VT323-Regular.ttf");
   font-display: swap;
 }
 @font-face {
   font-family: Inter;
-  src: url("assets/Inter-Variable.ttf");
+  src: url("../assets/fonts/Inter-Variable.ttf");
   font-display: swap;
 }
 :root {
@@ -1012,5 +1012,268 @@ dialog p {
     font-size: 25px;
     bottom: 58px;
     right: -11px;
+  }
+}
+
+.intro-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.info-button {
+  padding: 7px 14px;
+  border: 1px solid #bba3c7;
+  border-radius: 3px;
+  background: #fffafd;
+  box-shadow: 1px 2px 0 #decee6;
+  font-size: 13px;
+}
+
+.info-button:hover {
+  background: #f0e1f2;
+}
+
+.info-button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.info-dialog {
+  width: 560px;
+}
+
+.info-dialog h2 {
+  margin-top: 0;
+}
+
+.instructions {
+  padding-left: 19px;
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.instructions li + li {
+  margin-top: 12px;
+}
+
+.instructions strong {
+  font-weight: 600;
+}
+
+.about-copy {
+  margin-top: 20px;
+}
+
+.about-copy p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.about-copy p + p {
+  margin-top: 15px;
+}
+
+.info-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 26px;
+  padding-bottom: 5px;
+}
+
+@media (max-height: 760px) and (min-width: 761px) {
+  .intro-links {
+    margin-top: 13px;
+  }
+}
+
+.welcome-heading .intro-links {
+  margin-top: 14px;
+  margin-bottom: 16px;
+}
+
+
+body {
+  background:
+    radial-gradient(ellipse at 7% 12%, #f6d9e7 0, transparent 46%),
+    radial-gradient(ellipse at 94% 85%, #ada0c4 0, transparent 50%),
+    #e6e3ed;
+}
+
+.app {
+  background: linear-gradient(120deg, #fffdfa 0%, #fffdfc 63%, #f0edf5 100%);
+  border-color: #b6acbf;
+  box-shadow: 0 24px 65px #4c365526, inset 0 0 0 4px #ffffffa8;
+}
+
+.welcome-heading {
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  align-items: center;
+  gap: 30px;
+}
+
+.welcome-copy {
+  min-width: 0;
+}
+
+.welcome-copy h1 {
+  color: #483357;
+  text-shadow: 0 2px 0 #f0dce9;
+}
+
+.welcome-copy > p:last-child {
+  font-size: 14px;
+  color: #766a78;
+}
+
+.welcome-copy .intro-links {
+  margin-bottom: 13px;
+}
+
+.intro-photo {
+  position: relative;
+  width: 210px;
+  justify-self: center;
+  padding: 8px 8px 0;
+  background: #fff;
+  border: 1px solid #c9bfcf;
+  box-shadow: 4px 6px 0 #dcd2df, 0 12px 20px #76637c15;
+  transform: rotate(6deg);
+}
+
+.intro-photo::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 66px;
+  width: 70px;
+  height: 22px;
+  background: repeating-linear-gradient(90deg, #dbb4cdad 0 3px, #f1cfe4ad 3px 6px);
+  transform: rotate(-11deg);
+  z-index: 1;
+}
+
+.intro-photo-image {
+  height: 114px;
+  background: linear-gradient(160deg, #f7e2d8, #e6d7e4 50%, #d4c9df);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.boston-skyline {
+  width: 100%;
+  height: 89px;
+  color: #a791b2;
+}
+
+.intro-photo figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 3px;
+  font-size: 10px;
+  color: #66536e;
+}
+
+.intro-photo figcaption span {
+  color: #a7a3ae;
+}
+
+.character {
+  position: relative;
+  background: #fff;
+  border-color: #b8aabd;
+  border-top: 4px solid #cba2b4;
+  box-shadow: 2px 3px 0 #dfd4df;
+}
+
+.character[data-character="friends"] {
+  border-top-color: #b1a5cc;
+}
+
+.character[data-character="business"] {
+  border-top-color: #9babbc;
+}
+
+.character.selected {
+  background: linear-gradient(135deg, #f7e3ec, #ead8e8);
+  border-color: #ae8ba6;
+  box-shadow: 3px 5px 0 3px #d7c2d4;
+}
+
+.character[data-character="friends"].selected {
+  background: linear-gradient(135deg, #ede7f7, #ddd4ed);
+  border-color: #9c8db6;
+  box-shadow: 3px 5px 0 3px #cbc0dc;
+}
+
+.character[data-character="business"].selected {
+  background: linear-gradient(135deg, #e9edf4, #d6dce7);
+  border-color: #8996aa;
+  box-shadow: 3px 5px 0 3px #bdc7d6;
+}
+
+.character-icon {
+  height: 35px;
+  color: #aa718f;
+}
+
+.character[data-character="friends"] .character-icon {
+  color: #8c79a9;
+}
+
+.character[data-character="business"] .character-icon {
+  color: #72849a;
+}
+
+.traveler-icon {
+  display: block;
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: miter;
+}
+
+.start-row .workflow {
+  background: linear-gradient(175deg, #fff5fb 0%, #ebd2e3 30%, #b997b7 53%, #f8e9f3 80%, #dbc1dc 100%);
+}
+
+@media (max-height: 760px) and (min-width: 761px) {
+  .welcome-heading {
+    grid-template-columns: 1fr 215px;
+  }
+
+  .intro-photo {
+    width: 190px;
+  }
+
+  .intro-photo-image {
+    height: 100px;
+  }
+
+  .character-icon {
+    height: 30px;
+  }
+
+  .traveler-icon {
+    width: 29px;
+    height: 29px;
+  }
+}
+
+@media (max-width: 760px) {
+  .welcome-heading {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .intro-photo {
+    justify-self: end;
+    margin: 0 14px 7px 0;
   }
 }

@@ -21,15 +21,26 @@
        </header>
 
     <section id="welcome" class="welcome">
-      <div class="welcome-heading">
-        <p class="label">BOSTON TRAVEL SIMULATOR</p>
-        <h1>One day in Boston</h1>
-        <p>Choose a traveler, explore the city, and return on time.</p>
+      <div class="welcome-heading"><div class="welcome-copy"><p class="label">BOSTON TRAVEL SIMULATOR</p><h1>One day in Boston</h1><nav class="intro-links" aria-label="Game information">
+        <button id="open-how-to" class="info-button" aria-haspopup="dialog">How to play</button>
+        <button id="open-about" class="info-button" aria-haspopup="dialog">About Boston</button>
+      </nav>
+      <p>Choose a traveler, explore the city, and return on time.</p>
       </div>
+      <figure class="intro-photo" aria-label="Boston photo card">
+        <div class="intro-photo-image" aria-hidden="true">
+          <svg class="boston-skyline" viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 101H20V75H37V87H49V61H61V48H75V63H87V31H97V16H103V31H113V101H125V70H141V58H159V70H170V43H181V29H188V14H195V29H205V43H217V80H231V69H246V101H260" stroke="currentColor" stroke-width="3"/>
+            <path d="M94 48H106M94 61H106M94 74H106M177 58H209M177 72H209M133 80H151M25 87H31" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        <figcaption>Boston, Massachusetts <span aria-hidden="true">★</span></figcaption>
+      </figure>
+    </div>
 
       <div id="characters" class="characters">
         <button class="character choice selected" data-character="student">
-          <span class="character-icon person"></span>
+          <span class="character-icon" aria-hidden="true"><svg viewBox="0 0 36 36" class="traveler-icon"><path d="M13 9V5H23V9M8 12H28V31H8ZM11 12V8H25V12M12 23H24V29H12M5 17H8V27H5M28 17H31V27H28"/><path d="M13 17H23"/></svg></span>
           <h2>Student traveler</h2>
           <p>Limited budget.<br>A full day to explore.</p>
           <strong>$85</strong>
@@ -37,7 +48,7 @@
         </button>
 
         <button class="character choice" data-character="friends">
-          <span class="character-icon pair">▣ ▣</span>
+          <span class="character-icon" aria-hidden="true"><svg viewBox="0 0 36 36" class="traveler-icon"><path d="M6 4H13V11H6ZM23 4H30V11H23ZM3 16H16V25H13V32H8V25H6V32H3ZM20 16H33V25H30V32H25V25H23V32H20Z"/></svg></span>
           <h2>Traveling with a friend</h2>
           <p>A shared budget.<br>Different preferences.</p>
           <strong>$150</strong>
@@ -45,7 +56,7 @@
         </button>
 
         <button class="character choice" data-character="business">
-          <span class="character-icon">▤</span>
+          <span class="character-icon" aria-hidden="true"><svg viewBox="0 0 36 36" class="traveler-icon"><path d="M12 12V6H24V12M4 12H32V31H4ZM4 20H32M15 18H21V24H15Z"/></svg></span>
           <h2>Working professional</h2>
           <p>More budget.<br>Limited free time.</p>
           <strong>$220</strong>
@@ -261,5 +272,25 @@
       <button id="confirm-return" class="workflow">Back to Hotel</button>
     </div>
   </dialog>
+<dialog id="how-to-dialog" class="info-dialog" aria-labelledby="how-to-title">
+  <h2 id="how-to-title">How to play</h2>
+  <ul class="instructions">
+    <li><strong>Choose your traveler.</strong> Each character has a different budget and deadline.</li>
+    <li><strong>Make your choices.</strong> Prices are shown in advance. Time and energy change after each action.</li>
+    <li><strong>Explore and return.</strong> Reach 60% Discovery, keep money and energy remaining, and arrive at your hotel or airport on time.</li>
+    <li><strong>Watch for surprises.</strong> Some events give you 5 seconds to choose. You can pause the timer; no answer triggers a default outcome.</li>
+    <li><strong>Remember your spending.</strong> Budget and Discovery are hidden for the final choices and revealed in your trip recap.</li>
+  </ul>
+  <form method="dialog" class="info-actions">
+    <button class="workflow">Got it</button>
+  </form>
+</dialog>
+
+<dialog id="about-dialog" class="info-dialog" aria-labelledby="about-title">
+  <h2 id="about-title">About Boston</h2>
+  <form method="dialog" class="info-actions">
+    <button class="workflow">Back to travelers</button>
+  </form>
+</dialog>
 </body>
 </html>

@@ -177,18 +177,28 @@ get("start").addEventListener("click", function() {
       planner: 0
     }
   };
+
   get("welcome").hidden = true;
   get("recap").hidden = true;
   get("game").hidden = false;
+
   get("traveler-label").textContent = person.name;
   get("last-change").textContent = "";
+
   renderScene();
 });
 
 function updateResources() {
   const sealed = trip.finalStage;
-  get("budget").textContent = sealed ? "SEALED" : "$" + trip.budget;
+
+  if (sealed) {
+    get("budget").textContent = "SEALED";
+  } else {
+    get("budget").textContent = "$" + trip.budget;
+  }
+
   get("clock").textContent = formatTime(trip.time);
+
   get("energy").setAttribute("aria-valuenow", trip.energy);
   get("energy").setAttribute(
     "aria-valuetext",
@@ -201,31 +211,36 @@ function updateResources() {
   });
 
   get("discovery").classList.toggle("sealed", sealed);
+
   get("discovery").style.setProperty(
     "--percent",
     trip.discovery + "%"
   );
 
-  get("discovery-value").textContent = sealed
-    ? "?"
-    : trip.discovery + "%";
-
   if (sealed) {
+    get("discovery-value").textContent = "?";
     get("discovery").removeAttribute("aria-valuenow");
+
     get("discovery").setAttribute(
       "aria-valuetext",
       "Hidden until arrival"
     );
   } else {
+    get("discovery-value").textContent = trip.discovery + "%";
     get("discovery").setAttribute("aria-valuenow", trip.discovery);
     get("discovery").removeAttribute("aria-valuetext");
   }
 
-  const progress = sealed ? 85 : 25;
+  let progress = 25;
+
+  if (sealed) {
+    progress = 85;
+  }
 
   get("journey-fill").style.width = progress + "%";
   get("journey-person").style.left = progress + "%";
   get("journey-track").setAttribute("aria-valuenow", progress);
+
   get("sealed-note").hidden = !sealed;
   get("photo-time").textContent = formatTime(trip.time);
 }
@@ -238,6 +253,7 @@ function renderScene() {
     get("place-name").textContent = "Boston Common";
     get("scene-location").textContent = "BOSTON COMMON";
     get("scene-title").textContent = "A break in the park";
+
     get("scene-text").textContent =
       "You reach Boston Common. Take a break or keep exploring?";
 
@@ -246,9 +262,11 @@ function renderScene() {
         if (trip.finalStage || get("emergency").open) {
           return;
         }
+
         applyChange(choice);
         trip.tags[choice.tag]++;
         trip.log.push(choice.label + " · $" + choice.cost);
+
         updateResources();
         openEmergency();
       });
@@ -271,7 +289,9 @@ function renderScene() {
         if (trip.explored) {
           return;
         }
+
         trip.explored = true;
+
         applyChange({
           cost: 0,
           minutes: 25,
@@ -281,93 +301,294 @@ function renderScene() {
 
         trip.tags.curious++;
         trip.log.push("Explored the next street · $0");
-        get('last-change').textContent = 'You took a short walk near Copley Square.';
+
+        get("last-change").textContent =
+          "You took a short walk near Copley Square.";
+
         const reason = checkFailure();
-        if (reason) { finishTrip(false, reason); } else { renderScene(); }
+
+        if (reason) {
+          finishTrip(false, reason);
+        } else {
+          renderScene();
+        }
       });
     }
+
     addChoice(returnLabel(), returnRide().cost, openReturnDialog);
   }
 }
+
 function openEmergency() {
-  eventResolved = false; secondsLeft = 5; paused = false;
-  get('pause-timer').textContent = 'Pause timer'; updateTimer(); get('emergency').showModal();
+  eventResolved = false;
+  secondsLeft = 5;
+  paused = false;
+
+  get("pause-timer").textContent = "Pause timer";
+
+  updateTimer();
+  get("emergency").showModal();
+
   timer = window.setInterval(function() {
-    if (paused) { return; }
-    secondsLeft--; updateTimer();
-    if (secondsLeft <= 0) { resolveEvent('timeout'); }
+    if (paused) {
+      return;
+    }
+
+    secondsLeft--;
+    updateTimer();
+
+    if (secondsLeft <= 0) {
+      resolveEvent("timeout");
+    }
   }, 1000);
 }
+
 function updateTimer() {
-  get('countdown').textContent = '00:0' + secondsLeft;
-  get('timer-fill').style.width = secondsLeft / 5 * 100 + '%';
+  get("countdown").textContent = "00:0" + secondsLeft;
+  get("timer-fill").style.width = (secondsLeft / 5) * 100 + "%";
 }
-get('pause-timer').addEventListener('click', function() {
-  paused = !paused; get('pause-timer').textContent = paused ? 'Resume timer' : 'Pause timer';
+
+get("pause-timer").addEventListener("click", function() {
+  paused = !paused;
+
+  if (paused) {
+    get("pause-timer").textContent = "Resume timer";
+  } else {
+    get("pause-timer").textContent = "Pause timer";
+  }
 });
-get('emergency').addEventListener('cancel', function(event) { event.preventDefault(); });
-get('event-choices').addEventListener('click', function(event) {
-  const button = event.target.closest('[data-event]');
-  if (button) { resolveEvent(button.dataset.event); }
+
+get("emergency").addEventListener("cancel", function(event) {
+  event.preventDefault();
 });
+
+get("event-choices").addEventListener("click", function(event) {
+  const button = event.target.closest("[data-event]");
+
+  if (button) {
+    resolveEvent(button.dataset.event);
+  }
+});
+
 function resolveEvent(answer) {
-  if (eventResolved) { return; }
-  eventResolved = true; window.clearInterval(timer);
+  if (eventResolved) {
+    return;
+  }
+
+  eventResolved = true;
+  window.clearInterval(timer);
+
   const outcomes = {
-    protect: { cost: 0, minutes: 5, energy: -2, discovery: 3, note: 'You protected the remaining snacks.', tag: 'planner' },
-    photo: { cost: 0, minutes: 5, energy: -3, discovery: 8, note: 'You took a photo of the squirrel.', tag: 'curious' },
-    buy: { cost: 8, minutes: 10, energy: 12, discovery: 2, note: 'You bought another snack.', tag: 'comfort' },
-    timeout: { cost: 0, minutes: 10, energy: -10, discovery: 0, note: 'Time ran out. You lost the snack and some energy.', tag: 'planner' }
+    protect: {
+      cost: 0,
+      minutes: 5,
+      energy: -2,
+      discovery: 3,
+      note: "You protected the remaining snacks.",
+      tag: "planner"
+    },
+
+    photo: {
+      cost: 0,
+      minutes: 5,
+      energy: -3,
+      discovery: 8,
+      note: "You took a photo of the squirrel.",
+      tag: "curious"
+    },
+
+    buy: {
+      cost: 8,
+      minutes: 10,
+      energy: 12,
+      discovery: 2,
+      note: "You bought another snack.",
+      tag: "comfort"
+    },
+
+    timeout: {
+      cost: 0,
+      minutes: 10,
+      energy: -10,
+      discovery: 0,
+      note: "Time ran out. You lost the snack and some energy.",
+      tag: "planner"
+    }
   };
-  const outcome = outcomes[answer]; applyChange(outcome);
-  trip.log.push(outcome.note); trip.tags[outcome.tag]++;
-  get('emergency').close();
-  trip.finalStage = true; trip.route.push('Copley Square');
-  applyChange({ cost: 0, minutes: 20, energy: -5, discovery: 0 });
-  get('last-change').textContent = outcome.note;
+
+  const outcome = outcomes[answer];
+
+  applyChange(outcome);
+  trip.log.push(outcome.note);
+  trip.tags[outcome.tag]++;
+
+  get("emergency").close();
+
+  trip.finalStage = true;
+  trip.route.push("Copley Square");
+
+  applyChange({
+    cost: 0,
+    minutes: 20,
+    energy: -5,
+    discovery: 0
+  });
+
+  get("last-change").textContent = outcome.note;
+
   const reason = checkFailure();
-  if (reason) { finishTrip(false, reason); } else { renderScene(); }
+
+  if (reason) {
+    finishTrip(false, reason);
+  } else {
+    renderScene();
+  }
 }
+
 function openReturnDialog() {
   const ride = returnRide();
-  get('return-title').textContent = returnLabel() + '?';
-  get('return-description').textContent = 'Return transport: $' + ride.cost + ' · ' + ride.minutes + ' minutes.';
-  get('confirm-return').textContent = returnLabel();
-  get('return-dialog').showModal();
+
+  get("return-title").textContent = returnLabel() + "?";
+
+  get("return-description").textContent =
+    "Return transport: $" + ride.cost +
+    " · " + ride.minutes + " minutes.";
+
+  get("confirm-return").textContent = returnLabel();
+  get("return-dialog").showModal();
 }
-get('cancel-return').addEventListener('click', function() { get('return-dialog').close(); });
-get('confirm-return').addEventListener('click', function() {
-  if (trip.finished) { return; }
-  get('return-dialog').close(); applyChange(returnRide());
-  trip.route.push(travelers[character].destination);
-  trip.log.push(returnLabel() + ' · $' + returnRide().cost);
-  let reason = checkFailure();
-  if (!reason && trip.discovery < 60) { reason = 'You arrived safely, but Discovery did not reach 60%.'; }
-  finishTrip(!reason, reason || 'You arrived on time with enough Discovery, budget, and energy.');
+
+get("cancel-return").addEventListener("click", function() {
+  get("return-dialog").close();
 });
+
+get("confirm-return").addEventListener("click", function() {
+  if (trip.finished) {
+    return;
+  }
+
+  get("return-dialog").close();
+
+  const ride = returnRide();
+
+  applyChange(ride);
+
+  trip.route.push(travelers[character].destination);
+  trip.log.push(returnLabel() + " · $" + ride.cost);
+
+  let reason = checkFailure();
+
+  if (!reason && trip.discovery < 60) {
+    reason = "You arrived safely, but Discovery did not reach 60%.";
+  }
+
+  if (reason) {
+    finishTrip(false, reason);
+  } else {
+    finishTrip(
+      true,
+      "You arrived on time with enough Discovery, budget, and energy."
+    );
+  }
+});
+
 function finishTrip(success, reason) {
-  trip.finished = true; window.clearInterval(timer);
-  get('game').hidden = true; get('recap').hidden = false;
-  get('result-badge').textContent = success ? '✓ TRIP SUCCESSFUL' : '× TRIP FAILED';
-  get('result-badge').classList.toggle('failure', !success);
-  get('recap-title').textContent = success ? (character === 'business' ? 'You reached the airport.' : 'You made it back to the hotel.') : 'Your trip was not completed.';
-  get('recap-reason').textContent = reason;
-  get('recap-stats').replaceChildren();
-  [['ENERGY', trip.energy + '/100'], ['BUDGET', '$' + trip.budget], ['TIME', formatTime(trip.time)], ['DISCOVERY', trip.discovery + '%']].forEach(function(stat) {
-    const box = document.createElement('div'), label = document.createElement('small'), value = document.createElement('strong');
-    label.textContent = stat[0]; value.textContent = stat[1]; box.append(label, value); get('recap-stats').append(box);
+  trip.finished = true;
+  window.clearInterval(timer);
+
+  get("game").hidden = true;
+  get("recap").hidden = false;
+
+  if (success) {
+    get("result-badge").textContent = "✓ TRIP SUCCESSFUL";
+
+    if (character === "business") {
+      get("recap-title").textContent = "You reached the airport.";
+    } else {
+      get("recap-title").textContent =
+        "You made it back to the hotel.";
+    }
+  } else {
+    get("result-badge").textContent = "× TRIP FAILED";
+    get("recap-title").textContent =
+      "Your trip was not completed.";
+  }
+
+  get("result-badge").classList.toggle("failure", !success);
+  get("recap-reason").textContent = reason;
+  get("recap-stats").replaceChildren();
+
+  const stats = [
+    ["ENERGY", trip.energy + "/100"],
+    ["BUDGET", "$" + trip.budget],
+    ["TIME", formatTime(trip.time)],
+    ["DISCOVERY", trip.discovery + "%"]
+  ];
+
+  stats.forEach(function(stat) {
+    const box = document.createElement("div");
+    const label = document.createElement("small");
+    const value = document.createElement("strong");
+
+    label.textContent = stat[0];
+    value.textContent = stat[1];
+
+    box.append(label, value);
+    get("recap-stats").append(box);
   });
-  get('recap-route').textContent = trip.route.join(' → ');
-  get('recap-log').replaceChildren();
-  trip.log.forEach(function(entry) { const item = document.createElement('li'); item.textContent = entry; get('recap-log').append(item); });
-  let style = 'curious';
-  if (trip.tags.comfort > trip.tags[style]) { style = 'comfort'; }
-  if (trip.tags.planner > trip.tags[style]) { style = 'planner'; }
-  const personalities = { curious: ['Curious explorer', 'You chose discovery and new places.'], comfort: ['Comfort traveler', 'You made time for food and rest.'], planner: ['Practical traveler', 'You favored practical decisions.'] };
-  get('personality-title').textContent = personalities[style][0];
-  get('personality-text').textContent = personalities[style][1];
+
+  get("recap-route").textContent = trip.route.join(" → ");
+  get("recap-log").replaceChildren();
+
+  trip.log.forEach(function(entry) {
+    const item = document.createElement("li");
+
+    item.textContent = entry;
+    get("recap-log").append(item);
+  });
+
+  let style = "curious";
+
+  if (trip.tags.comfort > trip.tags[style]) {
+    style = "comfort";
+  }
+
+  if (trip.tags.planner > trip.tags[style]) {
+    style = "planner";
+  }
+
+  const personalities = {
+    curious: [
+      "Curious explorer",
+      "You chose discovery and new places."
+    ],
+
+    comfort: [
+      "Comfort traveler",
+      "You made time for food and rest."
+    ],
+
+    planner: [
+      "Practical traveler",
+      "You favored practical decisions."
+    ]
+  };
+
+  get("personality-title").textContent = personalities[style][0];
+  get("personality-text").textContent = personalities[style][1];
 }
-get('replay').addEventListener('click', function() {
-  get('recap').hidden = true; get('welcome').hidden = false;
-  get('traveler-label').textContent = 'CHOOSE YOUR TRAVELER';
+
+get("replay").addEventListener("click", function() {
+  get("recap").hidden = true;
+  get("welcome").hidden = false;
+
+  get("traveler-label").textContent = "CHOOSE YOUR TRAVELER";
+});
+
+get("open-how-to").addEventListener("click", function() {
+  get("how-to-dialog").showModal();
+});
+
+get("open-about").addEventListener("click", function() {
+  get("about-dialog").showModal();
 });
