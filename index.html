@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- PUT A TITLE IN HERE -->
-    <title>This is the demo</title>
+    <title>One Day in Boston</title>
     <!-- PUT A DESCRIPTION IN HERE -->
     <meta name="description" content="describe content of the page here...." />
     <!-- LINK TO NORMALIZE (FOR CONSISTENCY) -->
@@ -20,7 +20,380 @@
   </head>
   <body>
     <!-- YOUR HTML GOES HERE -->
+      <main class="app">
+        <header class="topbar">
+      <a class="brand" href="index.html">
+        ONE DAY<br>
+        <span>IN BOSTON</span>
+      </a>
 
-    <!-- YOUR EXTERNAL PLUG-IN MAY ASK YOU TO PUT A SCRIPT TAG HERE. -->
-  </body>
+      <span
+        id="traveler-label"
+        class="traveler-label"
+      >
+      </span>
+    </header>
+
+    <section id="welcome" class="welcome">
+      <div class="welcome-heading">
+        <p class="label">BOSTON TRAVEL SIMULATOR</p>
+
+        <h1>One day in Boston</h1>
+
+        <p>
+          Choose a traveler, explore the city, and return on time.
+        </p>
+      </div>
+
+      <div
+        id="characters"
+        class="characters"
+        aria-label="Choose your traveler"
+      >
+        <button
+          class="character choice selected"
+          data-character="student"
+          aria-pressed="true"
+        >
+          <span
+            class="character-icon person"
+            aria-hidden="true"
+          ></span>
+
+          <h2>Student traveler</h2>
+
+          <p>
+            Limited budget.<br>
+            A full day to explore.
+          </p>
+
+          <strong>$85</strong>
+
+          <small>09:00–21:00 · Return to hotel</small>
+        </button>
+
+        <button
+          class="character choice"
+          data-character="friends"
+          aria-pressed="false"
+        >
+          <span
+            class="character-icon pair"
+            aria-hidden="true"
+          >▣ ▣</span>
+
+          <h2>Traveling with a friend</h2>
+
+          <p>
+            A shared budget.<br>
+            Different preferences.
+          </p>
+
+          <strong>$150</strong>
+
+          <small>09:00–21:00 · Return to hotel</small>
+        </button>
+
+        <button
+          class="character choice"
+          data-character="business"
+          aria-pressed="false"
+        >
+          <span
+            class="character-icon"
+            aria-hidden="true"
+          >▤</span>
+
+          <h2>Working professional</h2>
+
+          <p>
+            More budget.<br>
+            Limited free time.
+          </p>
+
+          <strong>$220</strong>
+
+          <small>12:00–18:00 · Logan Airport</small>
+        </button>
+      </div>
+
+      <div class="start-row">
+        <p>
+          Reach 60% Discovery and arrive before your deadline<br>
+          with budget and energy remaining.
+        </p>
+
+        <button id="start" class="workflow">
+          Start your day
+        </button>
+      </div>
+    </section>
+
+    <section id="game" class="game" hidden>
+      <section
+        class="resources"
+        aria-label="Resources"
+      >
+        <div>
+          <h2>ENERGY</h2>
+          <div
+            id="energy"
+            class="energy"
+            role="meter"
+            aria-label="Energy"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="80"
+          >
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </div>
+
+        <div>
+          <h2>BUDGET</h2>
+          <p id="budget">$85</p>
+        </div>
+
+        <div>
+          <h2>TIME</h2>
+          <p id="clock">10:30</p>
+        </div>
+
+        <div>
+          <h2>DISCOVERY</h2>
+
+          <div
+            id="discovery"
+            class="discovery"
+            role="meter"
+            aria-label="Discovery"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="35"
+          >
+            <span id="discovery-value">35%</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="scene-layout">
+        <figure class="photo-card">
+          <div
+            class="photo-space"
+            aria-label="Photo area"
+          ></div>
+
+          <figcaption>
+            <h2 id="place-name">Boston Common</h2>
+            <span id="photo-time">10:30</span>
+          </figcaption>
+        </figure>
+
+        <section
+          class="story"
+          aria-labelledby="scene-title"
+        >
+          <p id="scene-location" class="label">
+            BOSTON COMMON
+          </p>
+
+          <h1 id="scene-title">
+            A break in the park
+          </h1>
+
+          <p id="scene-text">
+            You reach Boston Common. Take a break or keep exploring?
+          </p>
+
+          <div id="choices" class="choices"></div>
+
+          <p
+            id="last-change"
+            class="last-change"
+            role="status"
+          ></p>
+
+          <p
+            id="sealed-note"
+            class="sealed-note"
+            hidden
+          >
+            Budget and Discovery are hidden until arrival.
+          </p>
+        </section>
+      </div>
+
+      <footer
+        class="journey"
+        aria-label="Journey progress"
+      >
+        <div class="journey-labels">
+          <span>Morning</span>
+          <span>Afternoon</span>
+          <span>Evening</span>
+        </div>
+
+        <div
+          id="journey-track"
+          class="journey-track"
+          role="progressbar"
+          aria-label="Journey progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="25"
+        >
+          <div id="journey-fill"></div>
+
+          <span
+            id="journey-person"
+            class="person"
+            aria-hidden="true"
+          ></span>
+        </div>
+      </footer>
+    </section>
+
+    <section id="recap" class="recap" hidden>
+      <div class="result-heading">
+        <span
+          id="result-badge"
+          class="result-badge"
+        >
+          TRIP SUCCESSFUL
+        </span>
+
+        <h1 id="recap-title">
+          You made it back.
+        </h1>
+
+        <p id="recap-reason"></p>
+      </div>
+
+      <div
+        id="recap-stats"
+        class="recap-stats"
+      ></div>
+
+      <div class="recap-columns">
+        <div>
+          <h2>Your route</h2>
+          <p id="recap-route"></p>
+
+          <h2>Your decisions</h2>
+          <ul id="recap-log"></ul>
+        </div>
+
+        <aside class="personality">
+          <p class="label">TRAVEL PERSONALITY</p>
+          <h2 id="personality-title"></h2>
+          <p id="personality-text"></p>
+        </aside>
+      </div>
+
+      <button id="replay" class="workflow">
+        Play again
+      </button>
+    </section>
+  </main>
+
+  <!-- 紧急事件弹窗 -->
+  <dialog
+    id="emergency"
+    aria-labelledby="event-title"
+  >
+    <p class="label">! UNEXPECTED EVENT</p>
+
+    <h2 id="event-title">
+      A squirrel took your snack.
+    </h2>
+
+    <p>It stops nearby. What do you do?</p>
+
+    <div class="timer-label">
+      <span>CHOOSE WITHIN 5 SECONDS</span>
+      <span id="countdown">00:05</span>
+    </div>
+
+    <div class="timer-track">
+      <div id="timer-fill"></div>
+    </div>
+
+    <div id="event-choices" class="choices">
+      <button
+        class="choice"
+        data-event="protect"
+      >
+        <span>Protect the rest</span>
+        <span>$0</span>
+      </button>
+
+      <button
+        class="choice"
+        data-event="photo"
+      >
+        <span>Take a photo</span>
+        <span>$0</span>
+      </button>
+
+      <button
+        class="choice"
+        data-event="buy"
+      >
+        <span>Buy another snack</span>
+        <span>$8</span>
+      </button>
+    </div>
+
+    <div class="timer-footer">
+      <span>
+        No choice: lose the snack and some energy.
+      </span>
+
+      <button
+        id="pause-timer"
+        class="text-button"
+      >
+        Pause timer
+      </button>
+    </div>
+  </dialog>
+
+  <!-- 返程确认弹窗 -->
+  <dialog
+    id="return-dialog"
+    aria-labelledby="return-title"
+  >
+    <p class="label">CONFIRM YOUR RETURN</p>
+
+    <h2 id="return-title">
+      Back to Hotel?
+    </h2>
+
+    <p id="return-description"></p>
+
+    <p>
+      Your final resources and trip result will be revealed on arrival.
+    </p>
+
+    <div class="dialog-actions">
+      <button
+        id="cancel-return"
+        class="choice"
+      >
+        Stay here
+      </button>
+
+      <button
+        id="confirm-return"
+        class="workflow"
+      >
+        Back to Hotel
+      </button>
+    </div>
+  </dialog>
+</body>
 </html>
