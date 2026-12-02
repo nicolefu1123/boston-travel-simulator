@@ -8,18 +8,6 @@
   --cream: #fffdf8;
 }
 
-@font-face {
-  font-family: Pixel;
-  src: url("../assets/fonts/VT323-Regular.ttf");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Inter;
-  src: url("../assets/fonts/Inter-Variable.ttf");
-  font-display: swap;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -45,7 +33,7 @@ a {
 
 h1 {
   margin: 0;
-  font-family: Pixel, monospace;
+  font-family: "VT323", monospace;
   font-weight: normal;
   line-height: 1.05;
   font-size: 48px;
@@ -184,7 +172,7 @@ h1 {
 }
 
 .photo-card h2 {
-  font-family: Pixel, monospace;
+  font-family: "VT323", monospace;
   font-weight: normal;
   line-height: 1.05;
   font-size: 27px;
@@ -200,7 +188,7 @@ h1 {
 }
 
 .story h1 {
-  font-family: Pixel, monospace;
+  font-family: "VT323", monospace;
   font-weight: normal;
   line-height: 1.05;
   font-size: 39px;
@@ -261,7 +249,7 @@ h1 {
 }
 
 dialog h2 {
-  font-family: Pixel, monospace;
+  font-family: "VT323", monospace;
   font-weight: normal;
   line-height: 1.05;
   font-size: 38px;
@@ -382,7 +370,7 @@ dialog p {
 }
 
 .personality h2 {
-  font-family: Pixel;
+  font-family: "VT323";
   font-weight: 500;
   line-height: 1.05;
   font-size: 30px;
@@ -478,7 +466,7 @@ dialog p {
   font-weight: normal;
   font-size: 29px;
   line-height: normal;
-  font-family: Pixel;
+  font-family: "VT323";
   font-variant: normal;
   font-stretch: normal;
 }
@@ -539,7 +527,7 @@ dialog p {
   font-weight: normal;
   font-size: 25px;
   line-height: 0.88;
-  font-family: Pixel, monospace;
+  font-family: "VT323", monospace;
   font-variant: normal;
   font-stretch: normal;
   text-decoration: none;
@@ -1034,7 +1022,7 @@ body {
   font-weight: normal;
   font-size: 26px;
   line-height: normal;
-  font-family: Pixel;
+  font-family: "VT323";
   font-variant: normal;
   font-stretch: normal;
   color: var(--brick);

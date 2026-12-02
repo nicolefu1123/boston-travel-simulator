@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>One Day in Boston</title>
     <meta name="description" content="Explore Boston through travel choices, unexpected events, and a personalized trip recap." />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=VT323&amp;display=swap"
+    >
     <link rel="stylesheet" href="styles/normalize.css" />
     <link rel="stylesheet" href="styles/styles.css" />
     <script src="scripts/scripts.js" defer></script>
@@ -24,24 +28,24 @@
         <div class="welcome-heading">
           <div class="welcome-copy">
             <h1>One day in Boston</h1>
-            <nav class="intro-links" aria-label="Game information">
-              <button id="open-how-to" class="info-button" aria-haspopup="dialog">How to play</button>
-              <button id="open-about" class="info-button" aria-haspopup="dialog">About Boston</button>
+            <nav class="intro-links">
+              <button id="open-how-to" class="info-button" >How to play</button>
+              <button id="open-about" class="info-button">About Boston</button>
             </nav>
             <p>Choose a traveler, explore the city, and return on time.</p>
         </div>
 
-          <figure class="intro-photo" aria-label="Boston photo card">
-            <div class="intro-photo-image" aria-hidden="true">
+          <figure class="intro-photo" >
+            <div class="intro-photo-image" >
               <img class="skyline-photo" src="images/boston-skyline.png" alt="Boston skyline silhouette">
             </div>
-            <figcaption>Boston, Massachusetts<span aria-hidden="true">★</span></figcaption>
+            <figcaption>Boston, Massachusetts<span>★</span></figcaption>
           </figure>
             </div>
 
         <div id="characters" class="characters">
           <button class="character choice selected" data-character="student">
-            <span class="character-icon" aria-hidden="true">
+            <span class="character-icon" >
               <svg viewBox="0 0 36 36" class="traveler-icon">
                 <path d="M13 9V5H23V9M8 12H28V31H8ZM11 12V8H25V12M12 23H24V29H12M5 17H8V27H5M28 17H31V27H28"/>
                 <path d="M13 17H23"/>
@@ -54,7 +58,7 @@
           </button>
 
           <button class="character choice" data-character="friends">
-            <span class="character-icon" aria-hidden="true">
+            <span class="character-icon" >
               <svg viewBox="0 0 36 36" class="traveler-icon">
                 <path d="M6 4H13V11H6ZM23 4H30V11H23ZM3 16H16V25H13V32H8V25H6V32H3ZM20 16H33V25H30V32H25V25H23V32H20Z"/>
               </svg>
@@ -66,7 +70,7 @@
           </button>
 
           <button class="character choice" data-character="business">
-            <span class="character-icon" aria-hidden="true">
+            <span class="character-icon" >
               <svg viewBox="0 0 36 36" class="traveler-icon">
                 <path d="M12 12V6H24V12M4 12H32V31H4ZM4 20H32M15 18H21V24H15Z"/>
               </svg>
@@ -116,10 +120,7 @@
               <span id="photo-time">10:30</span>
             </figcaption>
           </figure>
-          <section
-          class="story"
-          aria-labelledby="scene-title"
-        >
+          <section class="story">
             <p id="scene-location" class="label">BOSTON COMMON</p>
             <h1 id="scene-title">A break in the park</h1>
             <p id="scene-text">You reach Boston Common. Take a break or keep exploring?</p>
@@ -138,22 +139,11 @@
             </p>
           </section>
         </div>
-        <footer
-        class="journey"
-        aria-label="Journey progress"
-      >
+        <footer class="journey">
           <div class="journey-labels"><span>Morning</span><span>Afternoon</span><span>Evening</span></div>
-          <div
-          id="journey-track"
-          class="journey-track"
-          role="progressbar"
-          aria-label="Journey progress"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="25"
-        >
+          <div id="journey-track" class="journey-track">
             <div id="journey-fill"></div>
-            <span id="journey-person" class="lobster" aria-hidden="true">
+            <span id="journey-person" class="lobster">
               <img class="lobster-icon" src="images/lobster-progress.svg" alt="">
             </span>
           </div>
@@ -161,17 +151,11 @@
       </section>
       <section id="recap" class="recap" hidden>
         <div class="result-heading">
-          <span
-          id="result-badge"
-          class="result-badge"
-        >TRIP SUCCESSFUL</span>
+          <span id="result-badge" class="result-badge">TRIP SUCCESSFUL</span>
           <h1 id="recap-title">You made it back.</h1>
           <p id="recap-reason"></p>
         </div>
-        <div
-        id="recap-stats"
-        class="recap-stats"
-      ></div>
+        <div id="recap-stats" class="recap-stats"></div>
         <div class="recap-columns">
           <div>
             <h2>Your route</h2>
@@ -188,7 +172,7 @@
         <button id="replay" class="workflow">Play again</button>
       </section>
     </main>
-    <dialog id="emergency" aria-labelledby="event-title">
+    <dialog id="emergency">
       <p class="label">! UNEXPECTED EVENT</p>
       <h2 id="event-title">A squirrel took your snack.</h2>
       <p>It stops nearby. What do you do?</p>
@@ -206,7 +190,7 @@
         <button id="pause-timer" class="text-button">Pause timer</button>
       </div>
     </dialog>
-    <dialog id="return-dialog" aria-labelledby="return-title">
+    <dialog id="return-dialog">
       <p class="label">CONFIRM YOUR RETURN</p>
       <h2 id="return-title">Back to Hotel?</h2>
       <p id="return-description"></p>
@@ -216,7 +200,7 @@
         <button id="confirm-return" class="workflow">Back to Hotel</button>
       </div>
     </dialog>
-    <dialog id="how-to-dialog" class="info-dialog" aria-labelledby="how-to-title">
+    <dialog id="how-to-dialog" class="info-dialog">
       <h2 id="how-to-title">How to play</h2>
       <ul class="instructions">
         <li><strong>Choose your traveler.</strong>Each character has a different budget and deadline.</li>
@@ -238,7 +222,7 @@
         <button class="workflow">Got it</button>
       </form>
     </dialog>
-    <dialog id="about-dialog" class="info-dialog" aria-labelledby="about-title">
+    <dialog id="about-dialog" class="info-dialog">
       <h2 id="about-title">About Boston</h2>
       <form method="dialog" class="info-actions">
         <button class="workflow">Back to travelers</button>
