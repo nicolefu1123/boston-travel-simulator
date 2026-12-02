@@ -1,0 +1,17 @@
+<svg class="lobster-icon" viewBox="0 0 40 44" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">
+  <g fill="#b54b3c" stroke="#71372d" stroke-width="1">
+    <path d="M2 3H12V7H8V11H12V17H8V15H4V11H2Z"/>
+    <path d="M28 3H38V11H36V15H32V17H28V11H32V7H28Z"/>
+    <path d="M8 17H12V19H16V23H12V21H8Z"/>
+    <path d="M28 17H32V21H28V23H24V19H28Z"/>
+    <path d="M14 18H26V32H24V36H16V32H14Z"/>
+    <path d="M16 36H24V38H28V42H22V40H18V42H12V38H16Z"/>
+  </g>
+  <g fill="#b54b3c">
+    <path d="M15 16V10H13V8H15V10H17V16ZM23 16V10H25V8H27V10H25V16Z"/>
+    <path d="M8 24H14V26H8ZM6 28H14V30H6ZM8 32H14V34H8ZM26 24H32V26H26ZM26 28H34V30H26ZM26 32H32V34H26Z"/>
+  </g>
+  <path d="M14 15H26V21H14Z" fill="#cc5d48"/>
+  <path d="M16 16H18V18H16ZM22 16H24V18H22Z" fill="#242a22"/>
+  <path d="M17 23H23V25H17ZM17 28H23V30H17ZM18 33H22V34H18Z" fill="#eb9b79"/>
+</svg>

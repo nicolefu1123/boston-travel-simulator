@@ -592,3 +592,4 @@ get("open-how-to").addEventListener("click", function() {
 get("open-about").addEventListener("click", function() {
   get("about-dialog").showModal();
 });
+
