@@ -1,53 +1,74 @@
 const $ = id => document.getElementById(id);
 let chosen='student',state,interval,paused=false,remaining=6,resolved=false,afterSurprise,returnAction;
+let pendingStart=false;
+let history=[],currentView=null;
+const travelers={student:{goal:80,budget:45,energy:80,time:660,deadline:1200,label:'STUDENT · DAY PASS'},friends:{goal:70,budget:240,energy:75,time:600,deadline:1440,label:'FRIENDS · DAY PASS'},business:{goal:60,budget:160,energy:70,time:720,deadline:1080,label:'PROFESSIONAL · DAY PASS'}};
 const clock=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
 const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
-const icons={card:['Postcard','✉'],magnet:['Art magnet','▣'],matcha:['Matcha','🥤'],drink:['Drink','☕'],squirrel:['Squirrel photo','🐿'],sandwich:['Sandwich','🥪'],snack:['Pastry','🥐'],dinner:['Sandwich meal','🥪'],chowder:['Clam Chowder','🥣'],lobster:['Lobster roll','🦞'],boston:['Boston photo','📷'],kitty:['Hello Kitty plush','🎀'],ticket:['Bus ticket','🎫']};
-function sticker(key){const [name,symbol]=icons[key];return `<svg class="sticker" viewBox="0 0 64 64" role="img" aria-label="${name}"><rect x="4" y="4" width="56" height="56" rx="12" fill="#fffdf2" stroke="#fff" stroke-width="6"/><rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#8b9b7e"/><text x="32" y="43" text-anchor="middle" font-size="34">${symbol}</text></svg>`;}
+const icons={subway:['Boston subway','T'],card:['Postcard','✉'],magnet:['Art magnet','▣'],matcha:['Matcha','🥤'],drink:['Drink','☕'],squirrel:['Squirrel photo','🐿'],sandwich:['Sandwich','🥪'],snack:['Pastry','🥐'],dinner:['Sandwich meal','🥪'],chowder:['Clam Chowder','🥣'],lobster:['Lobster roll','🦞'],boston:['Boston photo','📷'],kitty:['Hello Kitty plush','🎀'],ticket:['Travel ticket','🎫'],whale:['Whale watch','🐋'],rainbow:['Rainbow','🌈'],sunset:['Sunset photo','🌅'],encore:['Encore visit','🏙'],chip:['Casino chip','🎰'],library:['Library stop','📚'],blackjack:['Blackjack win','🃏']};
+function sticker(key){if(key==='encore')return '<svg class="sticker" viewBox="0 0 64 64" role="img" aria-label="Gold Encore tower"><rect x="3" y="3" width="58" height="58" rx="12" fill="#fffdf2" stroke="white" stroke-width="4"/><path d="M14 54V18Q31 9 49 17V54Z" fill="#c79a4c" stroke="#645033" stroke-width="2"/><path d="M20 21H44M20 27H44M20 33H44M20 39H44M20 45H44" stroke="#fff0b9" stroke-width="2"/><path d="M28 54V47H36V54" fill="#29392e"/><path d="M50 6L52 11L57 13L52 15L50 20L48 15L43 13L48 11Z" fill="#ecc65b" stroke="#8e6b27"/></svg>';if(key==='subway')return '<svg class="sticker subway-sticker" viewBox="0 0 64 64" role="img" aria-label="Boston subway T"><circle cx="32" cy="32" r="28" fill="white" stroke="white" stroke-width="6"/><circle cx="32" cy="32" r="25" fill="white" stroke="#202420" stroke-width="3"/><path d="M17 18H47V26H36V47H28V26H17Z" fill="#202420"/></svg>';const [name,symbol]=icons[key];return `<svg class="sticker" viewBox="0 0 64 64" role="img" aria-label="${name}"><rect x="4" y="4" width="56" height="56" rx="12" fill="#fffdf2" stroke="#fff" stroke-width="6"/><rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#8b9b7e"/><text x="32" y="43" text-anchor="middle" font-size="34">${symbol}</text></svg>`;}
 function collect(key){if(!state.items.includes(key))state.items.push(key);}
 function update(){
  $('budget').textContent=state.sealed?'SEALED':money(state.budget);$('clock').textContent=clock(state.time);
  $('discovery-value').textContent=state.sealed?'?':Math.min(100,state.discovery)+'%';$('discovery').classList.toggle('sealed',state.sealed);$('discovery').style.setProperty('--percent',Math.min(100,state.discovery)+'%');
  document.querySelectorAll('#energy i').forEach((x,i)=>x.classList.toggle('empty',i>=Math.ceil(state.energy/20)));
  $('energy').setAttribute('aria-label',`Energy ${state.energy}`);$('sealed-note').hidden=!state.sealed;
- const progress=Math.min(100,(state.time-660)/540*100);$('journey-fill').style.width=progress+'%';$('journey-person').style.left=progress+'%';
+ const progress=state.progress||0;$('journey-fill').style.width=progress+'%';$('journey-person').style.left=progress+'%';
+ $('go-back').disabled=false;$('go-back').textContent='Back';
 }
-function apply({cost=0,min=0,energy=0,d=0,item,tag,note}={}){
+function apply({cost=0,reward=0,min=0,energy=0,d=0,item,tag,note}={}){
  if(cost>state.budget){finish(false,'You do not have enough money for this return journey.');return false;}
- state.budget=Math.round((state.budget-cost)*100)/100;state.time+=min;state.energy=Math.min(100,state.energy+energy);state.discovery=Math.min(100,state.discovery+d);
- if(item)collect(item);if(tag)state.tags[tag]++;if(note)state.log.push(`${clock(state.time)} · ${note}`);update();
+ state.budget=Math.round((state.budget-cost+reward)*100)/100;state.time+=min;state.energy=Math.min(100,state.energy+energy);state.discoveryUnits=Math.min(100,(state.discoveryUnits||0)+d);state.discovery=Math.min(100,Math.floor(state.discoveryUnits*state.goal/60));
+ if(note&&/subway/i.test(note))collect('subway');if(item)collect(item);if(tag)state.tags[tag]++;if(note)state.log.push(`${clock(state.time)} · ${note}`);update();
  if(state.budget<=0){finish(false,'Your budget has run out. You cannot complete the return journey.');return false;}
  if(state.energy<=0){finish(false,'You have run out of energy and cannot continue today.');return false;}
- if(state.time>1200){finish(false,'You missed your 20:00 bus home.');return false;}return true;
+ if(state.time>state.deadline){finish(false,state.role==='student'?'You missed your 20:00 bus home.':state.role==='business'?'You missed the 18:00 airport arrival deadline for your 20:00 flight.':'Midnight arrived before you made it back. Your one-day trip is over.');return false;}return true;
 }
-function option(text,price,run,icon){return{text,price,run,icon};}
+function option(text,price,run,icon){return{text,price,run,icon:icon||(/subway/i.test(text)?'subway':null)};}
+const cardProgress={
+ student:{arrival:0,mfa:15,newbury:30,'lunch-plan':38,common:43,supplement:43,transport:55,market:70,'market-budget':70,'after-dinner':78,td:86,return:96},
+ friends:{'friend-newbury':0,'friend-common':18,'friend-market':32,'friend-seaport':48,'friend-sunset':62,'friend-evening':76,'friend-casino':86,'friend-bet':86,'friend-return':96},
+ business:{'professional-lunch':0,'professional-city':20,'professional-work':38,'professional-library':44,'professional-matcha':56,'professional-last':76,'professional-airport':90}
+};
 function scene(id,place,title,text,photo,options,visit){
- state.scene=id;if(visit&&!state.route.includes(visit))state.route.push(visit);
+ state.scene=id;state.progress=cardProgress[state.role]?.[id]??state.progress??0;if(visit&&!state.route.includes(visit))state.route.push(visit);
+ currentView={id,place,title,text,photo,options,visit};
  $('scene-location').textContent=place;$('scene-title').textContent=title;$('scene-text').textContent=text;$('place-name').textContent=place;$('photo-time').textContent=clock(state.time);
  $('scene-photo').src='images/'+photo+'.jpg';$('scene-photo').alt=place+' · Original photograph';$('choices').replaceChildren();$('last-change').textContent=state.feedback||'';state.feedback='';
  options.forEach(o=>{let b=document.createElement('button');b.className='choice';b.innerHTML=`<span class="option-label">${o.icon?sticker(o.icon):''}<span></span></span><span></span>`;b.querySelector('.option-label span').textContent=o.text;b.lastElementChild.textContent=o.price===null?'':money(o.price);
  if(o.price!==null&&o.price>state.budget&&!state.sealed){b.disabled=true;b.lastElementChild.textContent+=' · Not enough money';}
- b.onclick=()=>{if(state.scene!==id)return;b.disabled=true;o.run();};$('choices').append(b);});update();
+ b.onclick=()=>{if(state.scene!==id)return;saveCheckpoint();b.disabled=true;o.run();};$('choices').append(b);});update();
 }
 function showGame(){ $('welcome').hidden=true;$('recap').hidden=true;$('game').hidden=false; }
+const roleBriefs={
+ student:{title:'Your Boston day trip',summary:'A planned day, a tight budget—and a weakness for souvenirs.',facts:[['budget','$45','For one traveler. Return bus ticket already paid.'],['time','11:00–20:00','Be back at the bus station for your 20:00 bus.'],['goal','Discovery goal: 80%','Build a full day of exploration before your bus home.']],pressure:'Leave enough for meals and your journey back. Extra stops and souvenirs compete for the same budget.'},
+ friends:{title:'A day out, together',summary:'Two spontaneous travelers, one shared budget, and different ideas.',facts:[['budget','$120 per person','Two travelers share $240 in total.'],['time','10:00–00:00','Return to the hotel before this one-day trip ends at midnight.'],['goal','Discovery goal: 70%','Explore enough together—or on your own—to complete the day.']],pressure:'Prices cover the selected plan: two people for shared activities, one for solo outings. Agree, compromise, or explore separately—but watch the shared spending.'},
+ business:{title:'Before your flight home',summary:'The meeting is over. There is time for Boston—and a family request.',facts:[['budget','$160','For one traveler. Rides cost more, but reduce walking.'],['time','12:00–18:00','Flight at 20:00. Reach Logan Airport by 18:00.'],['goal','Discovery goal: 60%','Fit enough exploration into the time before your flight.']],pressure:'Going straight to the airport may leave Discovery short. Explore enough, but leave room for queues, work, and traffic.'}
+};
+const introSymbols={budget:'$',time:'◷',energy:'▰',goal:'◎'};
 function start(){
- if(chosen!=='student'){$('soon').showModal();return;}
- clearInterval(interval);state={budget:45,energy:85,time:660,discovery:0,sealed:false,items:[],route:['Boston bus station'],log:[],tags:{explore:0,collect:0,careful:0},feedback:''};$('traveler-label').textContent='STUDENT · DAY PASS';showGame();arrival();
+ if(chosen!=='student'){document.getElementById('soon').showModal();return;}
+ pendingStart=true;const brief=roleBriefs[chosen];$('role-intro-title').textContent=brief.title;$('role-intro-summary').textContent=brief.summary;
+ $('role-intro-facts').innerHTML=brief.facts.map(([type,value,note])=>`<div class="intro-fact ${type==='goal'?'goal-fact':''}"><span class="fact-icon" aria-hidden="true">${introSymbols[type]}</span><div><strong>${value}</strong><p>${note}</p></div></div>`).join('');
+ $('role-intro-pressure').textContent=brief.pressure;$('role-intro').showModal();
+}
+function beginTrip(){
+ history=[];currentView=null;clearInterval(interval);const t=travelers[chosen];state={...t,role:chosen,startTime:t.time,discoveryUnits:0,discovery:0,sealed:false,items:[],route:[chosen==='student'?'Boston bus station':chosen==='friends'?'Hotel':'Downtown'],log:[],tags:{explore:0,collect:0,careful:0},feedback:'',casinoRounds:0};$('traveler-label').textContent=t.label;showGame();if(chosen==='student')arrival();else if(chosen==='friends')friendNewbury();else professionalLunch();
 }
 function arrival(){scene('arrival','Boston','11:00 · Arriving in Boston','After a few hours on the bus, you are a little tired—but you have been looking forward to the MFA. Your lunch is packed, and your bus home leaves at 20:00.','downtown',[
- option('Take the T to the MFA',2.4,()=>{if(apply({cost:2.4,min:35,energy:-5,note:'Took the T to the MFA'}))mfa();}),
- option('Start the day on Newbury Street',2.4,()=>{if(apply({cost:2.4,min:30,energy:-5,note:'Started on Newbury Street; did not visit the MFA'}))newbury();})]);}
-function mfa(){scene('mfa','MFA','At the MFA','Your student ID gets you into the MFA for free. After visiting your favorite galleries, you still have a little time. On the way out, the museum shop has a postcard and an art magnet you like.','mfa',[
- option('Visit one more gallery',0,()=>leaveMfa(0,110,30,null,'explore')),
- option('Buy a postcard',3,()=>leaveMfa(3,85,20,'card','collect'),'card'),
- option('Buy the postcard and magnet',11,()=>{collect('magnet');leaveMfa(11,85,20,'card','collect');},'magnet')],'MFA');}
-function leaveMfa(cost,min,d,item,tag){if(apply({cost,min,energy:-15,d,item,tag,note:item?'Visited the MFA and bought souvenirs':'Visited an extra gallery'})){if(apply({min:30,energy:-8}))newbury();}}
+ option('Take the subway to the MFA',2.4,()=>{if(apply({cost:2.4,min:35,energy:-5,note:'Took the subway to the MFA'}))mfa();}),
+ option('Take the subway to Newbury Street',2.4,()=>{if(apply({cost:2.4,min:30,energy:-5,note:'Started on Newbury Street; did not visit the MFA'}))newbury();})]);}
+function mfa(){scene('mfa','MFA','At the MFA','Your student ID gets you into the MFA for free. After the galleries, you stop at the museum shop: a postcard and an art magnet catch your eye.','mfa',[
+ option('Visit one more gallery',0,()=>leaveMfa(0,160,25,null,'explore')),
+ option('Buy a postcard',3,()=>leaveMfa(3,120,18,'card','collect'),'card'),
+ option('Buy the postcard and magnet',11,()=>{collect('magnet');leaveMfa(11,120,18,'card','collect');},'magnet')],'MFA');}
+function leaveMfa(cost,min,d,item,tag){if(apply({cost,min,energy:min===160?-30:-23,d,item,tag,note:item?'Visited the MFA and bought souvenirs':'Visited an extra gallery'})){if(apply({min:30,energy:-10}))newbury();}}
 function newbury(){scene('newbury','Newbury Street','On Newbury Street','On Newbury Street, you spot the matcha shop you saved. The line is about 30 minutes long. You have brought lunch, but a drink sounds good.','newbury',[
  option('Join the matcha line',8,()=>leaveNewbury(8,35,3,'matcha'),'matcha'),option('Get a drink without the wait',4,()=>leaveNewbury(4,10,3,'drink'),'drink'),option('Keep walking',0,()=>leaveNewbury(0,5,-2,null))],'Newbury Street');}
-function leaveNewbury(cost,min,energy,item){if(apply({cost,min,energy,d:5,item,tag:item?'collect':'careful',note:item?'Bought a drink on Newbury Street':'Walked along Newbury Street'})){if(item==='matcha'){surprise('Worth the wait!','You finally try the matcha you have been looking forward to. One sip, and you are glad you stayed.','matcha','Add to my collection',lunchPlan);}else lunchPlan();}}
-function lunchPlan(){scene('lunch-plan','Newbury Street','Time for lunch','It is time for lunch. You could sit down with your packed lunch in Boston Common, or have a quick bite and head straight downtown.','street',[
+function leaveNewbury(cost,min,energy,item){if(apply({cost,min,energy,d:10,item,tag:item?'collect':'careful',note:item?'Bought a drink on Newbury Street':'Walked along Newbury Street'})){if(item==='matcha'){surprise('Worth the wait!','You finally try the matcha you have been looking forward to. One sip, and you are glad you stayed.','matcha','Add to my collection',lunchPlan);}else lunchPlan();}}
+function lunchPlan(){scene('lunch-plan','Newbury Street','Time for lunch','It is time for lunch. You could sit down with your packed lunch in Boston Common, or eat your packed lunch and head toward Quincy Market.','street',[
  option('Have lunch in Boston Common',0,()=>{if(apply({min:20,energy:-6}))common();}),
- option('Eat your packed lunch, then go downtown',0,()=>{state.fullLunch=true;if(apply({min:30,energy:12,note:'Ate packed lunch and went straight downtown'}))transport();})]);}
+ option('Eat your packed lunch, then head toward Quincy Market',0,()=>{state.fullLunch=true;if(apply({min:30,energy:12,note:'Ate packed lunch and headed toward Quincy Market'}))transport();})]);}
 function common(){scene('common','Boston Common','Lunch in the park','You find a bench and take out your lunch. As you open the bag, a squirrel grabs some food. It has not gone far—you need to react.','common',[
  option('Open your lunch bag',0,emergency)],'Boston Common');}
 function emergency(){
@@ -56,50 +77,102 @@ function emergency(){
  $('emergency').querySelector('.timer-footer span').textContent='No answer: lose most of your lunch.';$('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveEvent('timeout');}},1000);
 }
 function drawTimer(){$('countdown').textContent='00:0'+remaining;$('timer-fill').style.width=remaining/6*100+'%';}
-function resolveEvent(kind){if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();
- const protectedFood=kind==='protect';state.fullLunch=protectedFood;if(!apply({min:protectedFood?25:30,energy:protectedFood?20:-3,d:10,item:kind==='photo'?'squirrel':null,note:protectedFood?'Saved most of your lunch':kind==='photo'?'Photographed the squirrel; lost most of your lunch':'The squirrel took most of your lunch'}))return;
+function resolveEvent(kind){if(state.role==='friends'){resolveFriendSquirrel(kind);return;}if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();
+ const protectedFood=kind==='protect';state.fullLunch=protectedFood;if(!apply({min:protectedFood?25:30,energy:protectedFood?12:-10,d:12,item:kind==='photo'?'squirrel':null,note:protectedFood?'Saved most of your lunch':kind==='photo'?'Photographed the squirrel; lost most of your lunch':'The squirrel took most of your lunch'}))return;
  if(protectedFood){state.feedback='Lunch saved. After a rest, you are ready to move on.';transport();}else supplement();}
 function supplement(){scene('supplement','Boston Common','Replacing your lunch','There is not enough food left in your bag. A nearby shop sells sandwiches and pastries, but this was not part of your budget.','common',[
- option('Buy a sandwich',9,()=>{if(apply({cost:9,min:15,energy:20,item:'sandwich',note:'Bought a replacement sandwich'}))transport();},'sandwich'),
- option('Get a pastry for now',5,()=>{if(apply({cost:5,min:10,energy:8,item:'snack',note:'Bought a pastry after losing lunch'}))transport();},'snack')]);}
-function transport(){scene('transport','Downtown','Getting to Quincy Market','Next is Quincy Market. Your feet could use a break: walk, take the T, or get a ride. You could also skip the market, grab a simple meal, and head to TD Garden.','downtown',[
- option('Walk to Quincy Market',0,()=>{if(apply({min:45,energy:-16,d:10,tag:'explore',note:'Found the Boston sign while walking'})){collect('boston');surprise('An unexpected Boston stop','Along the way, you discover a Boston sign and stop for a photo. An unplanned stop, now part of your day.','boston-sign','Keep this photo',market);}}),
- option('Take the T to Quincy Market',2.4,()=>{if(apply({cost:2.4,min:30,energy:-6,note:'Take the T to Quincy Market'}))market();}),
- option('Get a ride to Quincy Market',16,()=>{if(apply({cost:16,min:25,energy:-2,note:'Get a ride to Quincy Market'}))market();}),
- option('Get a simple meal, then go to TD Garden',8,()=>{if(apply({cost:8,min:55,energy:3,item:'sandwich',note:'Bought a simple dinner; skipped Quincy Market'}))td();},'sandwich')]);}
-function market(){if(state.budget<12){scene('market-budget','Quincy Market','Dinner on a budget','The meals you wanted cost more than you have left. You could get something simple, or save the rest for your journey back.','market',[option('Get a simple bite before heading back',5,()=>{if(apply({cost:5,min:30,energy:12,d:15,item:'snack',note:'Chose a cheaper dinner'}))afterDinner();},'snack'),option('Save the bus fare and head back',0,returnScene)],'Quincy Market');return;}scene('market','Quincy Market','Dinner at Quincy Market','After a look around the market, you choose something for dinner. Afterwards, there is still TD Garden—or you could head back early.','market',[
- option('Sandwich meal',12,()=>dinner(12,20,'dinner'),'dinner'),option('Clam chowder with bread',16,()=>dinner(16,22,'chowder'),'chowder'),option('Lobster roll meal',29,()=>dinner(29,24,'lobster'),'lobster')],'Quincy Market');}
-function dinner(cost,energy,item){if(apply({cost,min:60,energy,d:15,item,note:'Dinner: '+icons[item][0]}))afterDinner();}
-function afterDinner(){scene('after-dinner','Quincy Market','After dinner','TD Garden is still on your list. You have already walked quite a bit, and there is a bus to catch tonight.','foodhall',[
+ option('Buy a sandwich',9,()=>{if(apply({cost:9,min:15,energy:15,item:'sandwich',note:'Bought a replacement sandwich'}))transport();},'sandwich'),
+ option('Get a pastry for now',5,()=>{if(apply({cost:5,min:10,energy:5,item:'snack',note:'Bought a pastry after losing lunch'}))transport();},'snack')]);}
+function transport(){scene('transport','Downtown','Getting to Quincy Market','You have been walking for a while. Head to Quincy Market, or grab a simple dinner before visiting TD Garden.','downtown',[
+ option('Walk there',0,()=>{if(apply({min:60,energy:-22,d:10,tag:'explore',note:'Found the Boston sign while walking'})){collect('boston');surprise('An unexpected Boston stop','Along the way, you discover a Boston sign and stop for a photo. An unplanned stop, now part of your day.','boston-sign','Keep this photo',market);}}),
+ option('Take the subway',2.4,()=>{if(apply({cost:2.4,min:30,energy:-8,note:'Take the subway to Quincy Market'}))market();}),
+
+ option('Get dinner, then visit TD Garden',8,()=>{if(apply({cost:8,min:55,energy:-5,item:'sandwich',note:'Bought a simple dinner; skipped Quincy Market'}))td();},'sandwich')]);}
+function market(){if(state.budget<12){scene('market-budget','Quincy Market','Dinner on a budget','The meals you wanted cost more than you have left. You could get something simple, or save the rest for your journey back.','market',[option('Get a simple bite to eat',5,()=>{if(apply({cost:5,min:30,energy:10,d:18,item:'snack',note:'Chose a cheaper dinner'}))afterDinner();},'snack'),option('Save the bus fare and head back',0,returnScene)],'Quincy Market');return;}scene('market','Quincy Market','Dinner at Quincy Market','After exploring the market, you are ready for dinner. Pick something to eat before your next stop.','market',[
+ option('Sandwich meal',12,()=>dinner(12,18,'dinner'),'dinner'),option('Clam chowder with bread',16,()=>dinner(16,20,'chowder'),'chowder'),option('Lobster roll meal',29,()=>dinner(29,21,'lobster'),'lobster')],'Quincy Market');}
+function dinner(cost,energy,item){if(apply({cost,min:60,energy,d:18,item,note:'Dinner: '+icons[item][0]}))afterDinner();}
+function afterDinner(){scene('after-dinner','Quincy Market','After dinner','There is still time for TD Garden. You could visit, take a rest, or head back for your bus.','market',[
  option('Visit TD Garden for a photo',0,()=>{if(apply({min:20,energy:-6}))td();}),
  option('Rest, then head back',0,()=>{if(apply({min:25,energy:10,note:'Rested after dinner; skipped TD Garden'}))returnScene();}),
  option('Head straight back',0,returnScene)]);}
-function td(){scene('td','TD Garden','A stop at TD Garden','You love the Celtics, but game tickets are not in the budget today. Outside TD Garden, another solo visitor asks if you could take his photo.','td',[
- option('Take his photo',0,()=>{if(apply({min:35,energy:-5,d:15,tag:'explore',note:'Visited TD Garden and helped a visitor with a photo'})){collect('kitty');surprise('A Hello Kitty surprise','After the photo, he takes a Hello Kitty plush out of his bag. “Thanks! This one is for you—I have an extra.”','kitty','Thank you!',returnScene);}}),
+function td(){scene('td','TD Garden','A stop at TD Garden','You love the Celtics, but game tickets are not in the budget today. Outside TD Garden, another solo visitor asks you to take a photo of him.','td',[
+ option('Take a photo for him',0,()=>{if(apply({min:35,energy:-12,d:20,tag:'explore',note:'Visited TD Garden and helped a visitor with a photo'})){collect('kitty');surprise('A Hello Kitty surprise','After the photo, he takes a Hello Kitty plush out of his bag. “Thanks! This one is for you—I have an extra.”','kitty','Thank you!',returnScene);}}),
  option('Politely decline',0,()=>leaveTd('politely declined the photo request')),
  option('Wave and keep walking',0,()=>leaveTd('continued exploring'))],'TD Garden');}
-function leaveTd(note){if(apply({min:25,energy:-5,d:15,note:'Visited TD Garden; '+note}))returnScene();}
-function surprise(title,text,photo,label,next){$('surprise-title').textContent=title;$('surprise-text').textContent=text;$('surprise-photo').src='images/'+photo+'.jpg';$('surprise-photo').alt=title;$('surprise-ok').textContent=label;afterSurprise=next;$('surprise').showModal();update();}
+function leaveTd(note){if(apply({min:25,energy:-12,d:20,note:'Visited TD Garden; '+note}))returnScene();}
+function surprise(title,text,photo,label,next){$('surprise-title').textContent=title;$('surprise-text').textContent=text;$('surprise-photo').src=photo==='blackjack'?'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgODAwIDQwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0MDAiIHJ4PSIyMCIgZmlsbD0iIzE5M2QzMiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5MCA0NSkgcm90YXRlKC0xMiA5MCAxNDUpIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjI4MCIgcng9IjE0IiBmaWxsPSIjZmZmZGY1IiBzdHJva2U9IiNkNGJhNzYiIHN0cm9rZS13aWR0aD0iNCIvPjx0ZXh0IHg9IjIyIiB5PSI1NSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEiIGZvbnQtc2l6ZT0iNDIiIGZpbGw9IiMyNjM1MmIiPkE8L3RleHQ+PHRleHQgeD0iOTAiIHk9IjE4MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxMDAiPuKZoDwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzYwIDQ1KSByb3RhdGUoMTAgOTAgMTQ1KSI+PHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIyODAiIHJ4PSIxNCIgZmlsbD0iI2ZmZmRmNSIgc3Ryb2tlPSIjZDRiYTc2IiBzdHJva2Utd2lkdGg9IjQiLz48dGV4dCB4PSIyMiIgeT0iNTUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjQyIiBmaWxsPSIjMjYzNTJiIj5LPC90ZXh0Pjx0ZXh0IHg9IjkwIiB5PSIxODMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTAwIj7imaA8L3RleHQ+PC9nPjxyZWN0IHg9IjUzMCIgeT0iMjY1IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjgwIiByeD0iMTIiIGZpbGw9IiNlY2M2NWIiIHN0cm9rZT0iI2ZmZjlkZiIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iNjMwIiB5PSIzMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjQ0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzI1MzgyYyI+KyQ1MDA8L3RleHQ+PC9zdmc+':'images/'+photo+'.jpg';$('surprise-photo').alt=title;$('surprise-ok').textContent=label;afterSurprise=next;$('surprise').showModal();update();}
 $('surprise-ok').onclick=()=>{$('surprise').close();let next=afterSurprise;afterSurprise=null;if(next)next();};
 $('surprise').addEventListener('cancel',e=>{e.preventDefault();$('surprise-ok').click();});
-function returnScene(){state.sealed=true;scene('return','Boston','Back to the bus station','Your bus leaves at 20:00. You could return now, or take one last walk through the neighborhood before catching the T.','street',[
- option('Take the T back',2.4,()=>confirmReturn({cost:2.4,min:40,energy:-5,note:'Take the T back'})),
- option('Get a ride back',22,()=>confirmReturn({cost:22,min:30,energy:-2,note:'Get a ride back'})),
- option('One more walk, then take the T',2.4,()=>confirmReturn({cost:2.4,min:70,energy:-14,d:5,tag:'explore',note:'Explored one more street, then took the T back'}))]);}
-function confirmReturn(action){returnAction=action;$('return-title').textContent='Head back to the bus station?';$('return-description').textContent='This will finish your day of exploring.';$('return-dialog').querySelector('p:nth-of-type(3)').textContent='Your final resources and result will be revealed on arrival.';$('cancel-return').textContent='Keep thinking';$('confirm-return').textContent='Head back';$('return-dialog').showModal();}
-$('cancel-return').onclick=()=>{$('return-dialog').close();returnAction=null;returnScene();};
-$('return-dialog').addEventListener('cancel',()=>{returnAction=null;returnScene();});
-$('confirm-return').onclick=()=>{let a=returnAction;returnAction=null;$('return-dialog').close();if(!a)return;if(apply(a)){state.route.push('Bus station');collect('ticket');finish(state.discovery>=60,state.discovery>=60?'You caught your bus home and completed your day of exploring.':'You caught your bus, but did not reach the Discovery target.');}};
+function returnScene(){if(state.role==='friends'){friendReturn();return;}if(state.role==='business'){professionalAirport();return;}state.sealed=true;scene('return','Boston','Back to the bus station','Your bus leaves at 20:00. You could return now, or take one last walk through the neighborhood before catching the subway.','street',[
+ option('Take the subway back',2.4,()=>confirmReturn({cost:2.4,min:40,energy:-10,note:'Take the subway back'})),
+ option('Get a ride back',22,()=>confirmReturn({cost:22,min:30,energy:-4,note:'Get a ride back'})),
+ option('One more walk, then take the subway',2.4,()=>confirmReturn({cost:2.4,min:70,energy:-22,d:5,tag:'explore',note:'Explored one more street, then took the subway back'}))]);}
+function confirmReturn(action){returnAction=action;$('return-title').textContent=state.role==='business'?'Head to Logan Airport?':state.role==='friends'?'Back to the hotel?':'Head back to the bus station?';$('return-description').textContent='This will finish your day of exploring.';$('return-dialog').querySelector('p:nth-of-type(3)').textContent='Your final resources and result will be revealed on arrival.';$('cancel-return').textContent='Change my choice';$('confirm-return').textContent='Head back';$('return-dialog').showModal();}
+$('cancel-return').onclick=()=>{$('return-dialog').close();returnAction=null;discardCancelledReturn();returnScene();};
+$('return-dialog').addEventListener('cancel',()=>{returnAction=null;discardCancelledReturn();returnScene();});
+$('confirm-return').onclick=()=>{let a=returnAction;returnAction=null;$('return-dialog').close();if(!a)return;if(a.ride){professionalRide(a.ride.cost,a.ride.min);return;}if(apply(a)){const destination=state.role==='student'?'Bus station':state.role==='friends'?'Hotel':'Logan Airport';state.route.push(destination);if(state.role!=='friends')collect('ticket');finish(state.discovery>=state.goal,state.discovery>=state.goal?'You reached '+destination+' and completed your day of exploring.':'You reached '+destination+', but did not reach the Discovery target.');}};
 function finish(success,reason){
- clearInterval(interval);document.querySelectorAll('dialog[open]').forEach(x=>x.close());state.scene='recap';$('game').hidden=true;$('recap').hidden=false;
+ history=[];currentView=null;clearInterval(interval);document.querySelectorAll('dialog[open]').forEach(x=>x.close());state.scene='recap';state.progress=100;$('game').hidden=true;$('recap').hidden=false;
  $('result-badge').textContent=success?'✓ TRIP SUCCESSFUL':'× TRIP INCOMPLETE';$('result-badge').classList.toggle('failure',!success);$('recap-title').textContent=success?'Your day in Boston, collected.':'This is where the day ends.';$('recap-reason').textContent=reason;
  $('recap-stats').innerHTML=[['ENERGY',Math.max(0,state.energy)],['BUDGET',money(state.budget)],['TIME',clock(state.time)],['DISCOVERY',state.discovery+'%']].map(([a,b])=>`<div><small>${a}</small><strong>${b}</strong></div>`).join('');
  $('collection').innerHTML=state.items.map((key,i)=>`<div class="collect-pin" style="--tilt:${i%2?4:-5}deg;--delay:${i*.1}s">${sticker(key)}<span>${icons[key][0]}</span></div>`).join('');
  $('recap-route').textContent=state.route.join(' → ');$('recap-log').replaceChildren();state.log.forEach(x=>{let li=document.createElement('li');li.textContent=x;$('recap-log').append(li);});
  let tag=Object.keys(state.tags).sort((a,b)=>state.tags[b]-state.tags[a])[0];let types={explore:['The Curious Explorer','You made room for extra stops and discoveries beyond your original plan.'],collect:['The Souvenir Collector','Drinks, postcards, and little keepsakes became your own collection of Boston.'],careful:['The Thoughtful Planner','You watched your spending and saved your resources for the experiences you wanted.']};$('personality-title').textContent=types[tag][0];$('personality-text').textContent=types[tag][1];
 }
-document.querySelectorAll('[data-character]').forEach(b=>{b.onclick=()=>{chosen=b.dataset.character;document.querySelectorAll('[data-character]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});$('start').textContent=chosen==='student'?'Start your day':'Continue with this traveler';};});
+document.querySelectorAll('[data-character]').forEach(b=>{b.onclick=()=>{chosen=b.dataset.character;document.querySelectorAll('[data-character]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b?'true':'false');});$('start').textContent='Start your day';};});
 $('start').onclick=start;$('replay').onclick=()=>{$('recap').hidden=true;$('welcome').hidden=false;$('traveler-label').textContent='CHOOSE YOUR TRAVELER';};
 $('pause-timer').onclick=()=>{paused=!paused;$('pause-timer').textContent=paused?'Resume':'Pause';};$('emergency').addEventListener('cancel',e=>e.preventDefault());
-[['open-how-to','how-to-dialog'],['open-about','about-dialog'],['open-behind','behind-dialog']].forEach(([a,b])=>{$(a).onclick=()=>$(b).showModal();});
+[['open-how-to','how-to-dialog'],['open-about','about-dialog'],['open-behind','behind-dialog']].forEach(([a,b])=>{$(a).onclick=()=>{if(a==='open-how-to'){pendingStart=false;$(b).querySelector('form button').textContent='Got it';}$(b).showModal();};});
+$('role-intro').querySelector('form').addEventListener('submit',()=>{if(pendingStart){pendingStart=false;beginTrip();}});
+$('role-intro').addEventListener('cancel',()=>{pendingStart=false;});
+$('how-to-dialog').querySelector('ul').innerHTML="<li><strong>Your goal</strong><span>Reach your traveler\u2019s Discovery target and return on time, with money and energy left.</span></li><li><strong>Your choices</strong><span>Choose stops, food, and transport. Each choice changes your resources.</span></li><li><strong>Your collection</strong><span>Collect keepsakes along the way\u2014including a T sticker when you ride the subway.</span></li><li><strong>Watch for surprises</strong><span>Emergencies give you 6 seconds; you can pause. Budget and Discovery are hidden near the end.</span></li>";
 $('start').textContent='Start your day';$('sealed-note').textContent='Budget and Discovery will be revealed on arrival.';
+
+// Size only the phone photo to the space left by the current story.
+function fitPhonePhoto() {
+  const app=document.querySelector('.app');
+  if(!matchMedia('(max-width:600px) and (orientation:portrait)').matches){app.style.removeProperty('--mobile-photo-width');return;}
+  if($('game').hidden)return;
+  const layout=document.querySelector('.scene-layout');
+  const story=document.querySelector('.story');
+  const caption=document.querySelector('.photo-card figcaption');
+  const available=layout.clientHeight-story.offsetHeight-caption.offsetHeight-30;
+  app.style.setProperty('--mobile-photo-width',Math.max(90,Math.min(340,available*4/3+12))+'px');
+}
+function fitDesktopStage(){
+ const app=document.querySelector('.app');
+ if(matchMedia('(max-width:600px)').matches||$('game').hidden){app.classList.remove('needs-space');return;}
+ const layout=document.querySelector('.scene-layout'),story=document.querySelector('.story');
+ const style=getComputedStyle(app),gameStyle=getComputedStyle($('game'));
+ const canvas=Math.min(760,window.innerHeight-36);
+ const room=canvas-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-4-document.querySelector('.topbar').offsetHeight-parseFloat(gameStyle.paddingTop)-document.querySelector('.resources').offsetHeight-45-2*parseFloat(gameStyle.rowGap);
+ const required=story.offsetHeight+30;
+ app.style.setProperty('--stage-min-height',required+'px');
+ app.style.setProperty('--desktop-photo-width',Math.max(180,Math.min(layout.clientWidth/2-16,(Math.max(room,required)-88)*4/3))+'px');
+ app.classList.toggle('needs-space',required>room+1);
+}
+const phoneObserver=new ResizeObserver(()=>requestAnimationFrame(()=>{fitPhonePhoto();fitDesktopStage();}));
+phoneObserver.observe(document.querySelector('.scene-layout'));
+phoneObserver.observe(document.querySelector('.story'));
+window.addEventListener('resize',()=>{fitPhonePhoto();fitDesktopStage();});
+if(document.fonts)document.fonts.ready.then(()=>{fitPhonePhoto();fitDesktopStage();});
+
+$('close-role-intro').onclick=()=>{pendingStart=false;$('role-intro').close();};
+
+function saveCheckpoint(){
+ if(!currentView||state.scene==='recap')return;
+ history.push({state:JSON.parse(JSON.stringify(state)),view:currentView});
+}
+function discardCancelledReturn(){
+ const last=history[history.length-1];
+ if(last&&last.view.id===state.scene&&JSON.stringify(last.state)===JSON.stringify(state))history.pop();
+}
+function goBack(){
+ if(!state||state.scene==='recap')return;
+ if(!history.length){clearInterval(interval);resolved=true;pendingStart=false;currentView=null;returnAction=null;afterSurprise=null;state=null;$('game').hidden=true;$('recap').hidden=true;$('welcome').hidden=false;$('traveler-label').textContent='CHOOSE YOUR TRAVELER';return;}
+ clearInterval(interval);resolved=true;paused=false;afterSurprise=null;returnAction=null;
+ document.querySelectorAll('dialog[open]').forEach(dialog=>dialog.close());
+ const checkpoint=history.pop();state=JSON.parse(JSON.stringify(checkpoint.state));
+ const v=checkpoint.view;showGame();scene(v.id,v.place,v.title,v.text,v.photo,v.options,v.visit);
+}
+$('go-back').onclick=goBack;

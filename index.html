@@ -9,9 +9,9 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=VT323&amp;display=swap"
     >
-    <link rel="stylesheet" href="styles/styles.css?v=cover-1" />
+    <link rel="stylesheet" href="styles/styles.css?v=student-2" />
     <link rel="stylesheet" href="styles/cover.css?v=cover-1" />
-    <script src="scripts/scripts.js?v=cover-1" defer></script>
+    <script src="scripts/scripts.js?v=student-2" defer></script>
     <script src="scripts/cover.js?v=cover-1" defer></script>
   </head>
   <body>
@@ -34,7 +34,7 @@
       <section id="welcome" class="welcome">
         <div class="welcome-heading">
           <div class="welcome-copy">
-            <h1>One day in Boston</h1>
+            <h1><span class="title-line">ONE DAY</span><span class="title-line">IN <em>BOSTON</em></span></h1>
             <p>Choose a traveler, explore the city, and return on time.</p>
         </div>
 
@@ -68,8 +68,8 @@
             </span>
             <span class="character-name">Traveling with a friend</span>
             <p>Spontaneous and curious.<br> Two travelers, different ideas.</p>
-            <strong>$150</strong>
-            <small>10:00 · Return to hotel</small>
+            <strong>$120 <span class="budget-scope">per person · <span class="traveler-count">2 travelers</span></span></strong>
+            <small>10:00–00:00 · Hotel</small>
           </button>
 
           <button class="character choice" data-character="business">
@@ -80,13 +80,13 @@
             </span>
             <span class="character-name">Working professional</span>
             <p>More budget, less time.<br> A flight home tonight.</p>
-            <strong>$220</strong>
+            <strong>$160</strong>
             <small>12:00–18:00 · Logan Airport</small>
           </button>
         </div>
 
         <div class="start-row">
-          <p>Reach 60% Discovery and arrive before your deadline<br>  with budget and energy remaining.</p>
+          <p>Reach your traveler’s Discovery goal and arrive before your deadline<br>  with budget and energy remaining.</p>
           <button id="start" class="workflow">Start your day</button>
         </div>
       </section>
@@ -140,7 +140,7 @@
           </section>
         </div>
         <footer class="journey">
-          <div class="journey-labels"><span>Morning</span><span>Afternoon</span><span>Evening</span></div>
+          <div class="journey-labels"><button id="go-back" class="journey-back" disabled>Start</button><span>Explore</span><span>Finish</span></div>
           <div id="journey-track" class="journey-track">
             <div id="journey-fill"></div>
             <span id="journey-person" class="lobster">
@@ -163,13 +163,12 @@
             <h2>Your decisions</h2>
             <ul id="recap-log"></ul>
           </div>
-          <aside class="personality">
+          <div class="recap-aside"><aside class="personality">
             <p class="label">TRAVEL PERSONALITY</p>
             <h2 id="personality-title"></h2>
             <p id="personality-text"></p>
-          </aside>
+          </aside><button id="replay" class="workflow">Retake</button></div>
         </div>
-        <button id="replay" class="workflow">Play again</button>
       </section>
     </main>
     <dialog id="emergency">
@@ -202,20 +201,36 @@
     </dialog>
     <dialog id="how-to-dialog" class="info-dialog">
       <h2 id="how-to-title">How to play</h2>
-      <ul class="instructions"><li><strong>Your goal</strong><span>Reach your traveler’s Discovery target and return on time, with money and energy left.</span></li><li><strong>Your choices</strong><span>Choose stops, food, and transport. Each choice changes your resources.</span></li><li><strong>Your collection</strong><span>Collect keepsakes along the way—including a T sticker when you ride the subway.</span></li><li><strong>Watch for surprises</strong><span>Emergencies give you 6 seconds; you can pause. Budget and Discovery are hidden near the end.</span></li></ul>
+      <ul class="instructions">
+        <li><strong>Choose your traveler.</strong>Each character has a different budget and deadline.</li>
+        <li><strong>Make your choices.</strong>Prices are shown in advance. Time and energy change after each action.</li>
+        <li>
+          <strong>Explore and return.</strong>
+          Reach 60% Discovery, keep money and energy remaining, and arrive at your hotel or airport on time.
+        </li>
+        <li>
+          <strong>Watch for surprises.</strong>
+          Some events give you 6 seconds to choose. You can pause the timer; no answer triggers a default outcome.
+        </li>
+        <li>
+          <strong>Remember your spending.</strong>
+          Budget and Discovery are hidden for the final choices and revealed in your trip recap.
+        </li>
+      </ul>
       <form method="dialog" class="info-actions">
         <button class="workflow">Got it</button>
       </form>
     </dialog>
     <dialog id="about-dialog" class="info-dialog">
       <h2 id="about-title">About Boston</h2><div class="boston-intro"><p>Boston is the capital of Massachusetts, on the northeastern coast of the United States in the New England region. One of the country’s oldest cities, it is known for its role in the American Revolution, its universities and museums, and a passionate sports culture.</p><p>For visitors, the city brings together historic streets and a lively waterfront. Follow the Freedom Trail, explore the shops and cafés of Back Bay, visit the Museum of Fine Arts, or stroll through Boston Common. Along the way, try New England clam chowder or a lobster roll, then head to the harbor for skyline views.</p></div><p class="source-credit">Based on City of Boston and Meet Boston visitor information.<br><a href="https://www.boston.gov/visiting-boston" target="_blank" rel="noopener">Official visitor guide ↗</a> · <a href="https://www.meetboston.com/explore/" target="_blank" rel="noopener">Explore Boston ↗</a></p>
-
-      <form method="dialog" class="info-actions">
+<form method="dialog" class="info-actions">
         <button class="workflow">Back</button>
       </form>
     </dialog>
   <dialog id="behind-dialog" class="info-dialog"><h2>Behind the Trip</h2><form method="dialog" class="info-actions"><button class="workflow">Back</button></form></dialog>
 <dialog id="surprise" class="surprise"><p class="label">A LITTLE DISCOVERY</p><h2 id="surprise-title"></h2><img id="surprise-photo" alt=""><p id="surprise-text"></p><button id="surprise-ok" class="workflow">Keep it</button></dialog>
-<dialog id="soon"><h2>This trip is still taking shape</h2><p>This traveler’s story is not available yet. Try the student’s day in Boston for now.</p><form method="dialog" class="info-actions"><button class="workflow">Back to travelers</button></form></dialog>
+<dialog id="soon"><h2>This trip is still taking shape</h2><p>This traveler’s story is not available yet. Try the student’s day in Boston for now.</p><form method="dialog" class="info-actions"><button class="workflow">Back</button></form></dialog>
+<dialog id="role-intro" class="role-intro" aria-labelledby="role-intro-title">
+<button id="close-role-intro" class="dialog-close" aria-label="Back to traveler selection">×</button><p class="label">BEFORE YOU GO</p><h2 id="role-intro-title"></h2><p id="role-intro-summary"></p><div id="role-intro-facts" class="role-intro-facts"></div><p id="role-intro-pressure" class="role-pressure"></p><div class="role-rules"><p><span aria-hidden="true">◎</span> Keep <strong>money and energy above zero</strong>. Food and rest restore energy.</p><p><span aria-hidden="true">▣</span> Collect photos, food, souvenirs, and surprises along the way.</p><p><span aria-hidden="true">◷</span> Emergencies give you <strong>6 seconds</strong>. The timer can be paused.</p><p><span aria-hidden="true">◈</span> Budget and Discovery are hidden for the final choices.</p></div><form method="dialog" class="info-actions"><button class="workflow">Continue</button></form></dialog>
 </body>
 </html>
