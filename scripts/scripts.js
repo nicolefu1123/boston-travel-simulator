@@ -47,7 +47,6 @@ const roleBriefs={
 };
 const introSymbols={budget:'$',time:'◷',energy:'▰',goal:'◎'};
 function start(){
- if(chosen==='business'){document.getElementById('soon').showModal();return;}
  pendingStart=true;const brief=roleBriefs[chosen];$('role-intro-title').textContent=brief.title;$('role-intro-summary').textContent=brief.summary;
  $('role-intro-facts').innerHTML=brief.facts.map(([type,value,note])=>`<div class="intro-fact ${type==='goal'?'goal-fact':''}"><span class="fact-icon" aria-hidden="true">${introSymbols[type]}</span><div><strong>${value}</strong><p>${note}</p></div></div>`).join('');
  $('role-intro-pressure').textContent=brief.pressure;$('role-intro').showModal();
@@ -228,3 +227,68 @@ function friendReturn(){state.sealed=true;scene('friend-return','Boston','Back t
  option('Take the subway together',4.8,()=>confirmReturn({cost:4.8,min:40,energy:-8,note:'Took the subway back to the hotel'})),
  option('Get a ride together',24,()=>confirmReturn({cost:24,min:30,energy:-3,note:'Got a ride back to the hotel'})),
  option('Walk back together',0,()=>confirmReturn({min:75,energy:-25,note:'Walked back to the hotel'}))]);}
+
+function professionalLunch(){scene('professional-lunch','Downtown','12:00 · The meeting is over','Your last meeting ends at noon. You have your bag with you and a 20:00 flight home. You need to reach Logan by 18:00, but there is time to see a little of Boston first.','downtown',[
+ option('Sit down for lunch',28,()=>professionalMeal(28,75,15,10),'sandwich'),
+ option('Get something to take away',12,()=>professionalMeal(12,25,8,8),'sandwich'),
+ option('Leave now; eat later',0,()=>professionalMeal(0,10,-10,0))]);}
+function professionalMeal(cost,min,energy,d){if(apply({cost,min,energy,d,item:cost?'sandwich':null,note:cost?'Had lunch after the meeting':'Left the meeting without lunch'}))professionalCity();}
+function professionalCity(){scene('professional-city','Downtown','A walk downtown','Walking through downtown, you notice a Boston sign tucked along your route. You could stop for a photo, explore a little farther, or get moving to Newbury Street.','boston-sign',[
+ option('Stop for a photo',0,()=>professionalWalk(25,-10,20),'boston'),
+ option('Explore a few more streets',0,()=>professionalWalk(60,-18,30),'boston'),
+ option('Get a ride to Newbury Street',22,()=>{state.alreadyNewbury=true;if(apply({cost:22,min:25,energy:-3,note:'Skipped the downtown walk and took a ride'}))professionalWork();})],'Downtown');}
+function professionalWalk(min,energy,d){if(apply({min,energy,d,item:'boston',tag:'explore',note:'Explored downtown and photographed the Boston sign'}))professionalWork();}
+function professionalWork(){
+ state.scene='professional-work';state.progress=38;update();resolved=false;paused=false;remaining=6;
+ $('event-title').textContent='Urgent message from work';
+ $('emergency').querySelector('p:not(.label)').textContent='A colleague needs a corrected file this afternoon. Work here, find a seat at Boston Public Library, or reply now and finish it later?';
+ $('event-choices').replaceChildren();
+ [['here','Handle it here · $0'],['library','Go to Public Library · $18'],['later','Reply now; finish later · $0']].forEach(([key,text])=>{
+  const button=document.createElement('button');button.className='choice';button.textContent=text;button.onclick=()=>resolveWork(key);$('event-choices').append(button);
+ });
+ $('emergency').querySelector('.timer-footer span').textContent='No answer: reply now and finish the file later.';
+ $('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();
+ interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveWork('later');}},1000);
+}
+function resolveWork(choice){
+ if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();
+ if(choice==='library')professionalTask(18,75,-12,25,false);
+ else if(choice==='here')professionalTask(0,25,-14,0,false);
+ else professionalTask(0,5,-3,0,true);
+}
+function professionalTask(cost,min,energy,d,pending){
+ state.pendingWork=pending;state.visitedLibrary=cost>0;
+ if(!apply({cost,min,energy,d,item:cost?'library':null,note:pending?'Postponed the work task':cost?'Worked at Boston Public Library':'Handled the file where you were'}))return;
+ if(cost>0){
+  state.route.push('Boston Public Library');state.alreadyNewbury=false;
+  scene('professional-library','Boston Public Library','A seat at the library','You find a seat in the reading room, open your laptop, and send the corrected file. Before leaving, you take a moment to look around.','library',[
+   option('Pack up and continue to Newbury Street',0,professionalAfterWork)
+  ]);
+ }else professionalAfterWork();
+}
+function professionalAfterWork(){
+ const move=state.alreadyNewbury?{min:5,energy:-2}:{cost:18,min:25,energy:-4};
+ if(apply(move))professionalMatcha();
+}
+function professionalMatcha(){scene('professional-matcha','Newbury Street','A message from home','A family member sends a video of a matcha shop: “Aren’t you nearby? Try it for me!” You find the shop, but the queue is about 30 minutes long.','newbury',[
+ option('Wait and try the matcha',8,()=>professionalDrink(8,35,3,8,'matcha'),'matcha'),
+ option('Send a photo; save it for next time',0,()=>professionalDrink(0,5,-2,3,null),'boston'),
+ option('Try a drink without the queue',6,()=>professionalDrink(6,10,3,5,'drink'),'drink')],'Newbury Street');}
+function professionalDrink(cost,min,energy,d,item){if(apply({cost,min,energy,d,item,note:item?'Sent home a photo of your drink':'Sent home a photo of the shop'})){if(item==='matcha')surprise('Worth the wait!','You send a photo home before taking your first sip. The reply arrives almost immediately: “Next time, take me too.”','matcha','Keep this moment',professionalLastStop);else professionalLastStop();}}
+function professionalLastStop(){state.sealed=true;scene('professional-last','Back Bay','Before the airport','You check the time. There is one more place you would like to see, but leaving for Logan now would give you a bigger buffer.','street',[
+ option('Walk around Copley Square',0,()=>{if(apply({min:30,energy:-18,d:12,tag:'explore',note:'Explored Copley Square'}))professionalAirport();}),
+ option('Get a ride, then take a short park walk',18,()=>{if(apply({cost:18,min:40,energy:-12,d:15,tag:'explore',note:'Visited the park before the airport'}))professionalAirport();}),
+ option('Go to Logan Airport now',0,professionalAirport)]);}
+function professionalAirport(){state.sealed=true;scene('professional-airport','Boston','Getting to Logan','You request a ride. One driver is farther away, while another is close by at a higher fare. Your airport arrival deadline is 18:00.','downtown',[
+ option('Wait for the lower fare',28,()=>confirmAirportRide(28,65)),
+ option('Book the nearby driver',48,()=>confirmAirportRide(48,45)),
+ option('Walk to an easier pickup point',35,()=>confirmAirportRide(35,55))]);}
+function confirmAirportRide(cost,min){confirmReturn({ride:{cost,min}});$('confirm-return').textContent='Go to Logan';}
+function professionalRide(cost,min){if(apply({cost,min,energy:-4,note:'Booked a ride to Logan'})){if(state.pendingWork){state.pendingWork=false;if(!apply({min:20,energy:-10,note:'Finished the work task during pickup delays'}))return;}professionalTraffic();}}
+function professionalTraffic(){
+ state.scene='professional-traffic';state.progress=96;update();resolved=false;paused=false;remaining=6;$('event-title').textContent='Traffic is building';$('emergency').querySelector('p:not(.label)').textContent='The driver asks whether to follow a suggested detour.';$('event-choices').replaceChildren();
+ [['detour','Take the detour · $18'],['stay','Stay on this route · $0'],['driver','Let the driver choose · $0']].forEach(([k,t])=>{let b=document.createElement('button');b.className='choice';b.textContent=t;b.onclick=()=>resolveTraffic(k);$('event-choices').append(b);});
+ $('emergency').querySelector('.timer-footer span').textContent='No answer: stay on the current route.';$('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveTraffic('stay');}},1000);
+}
+function resolveTraffic(choice){if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();const action=choice==='detour'?{cost:18,min:15,energy:-4}:choice==='driver'?{min:25,energy:-6}:{min:40,energy:-8};
+ if(apply({...action,note:'Airport traffic: '+choice})){state.route.push('Logan Airport');collect('ticket');finish(state.discovery>=state.goal,state.discovery>=state.goal?'You reached Logan on time, with a day in Boston to remember.':'You reached Logan on time, but did not reach the Discovery target.');}}
