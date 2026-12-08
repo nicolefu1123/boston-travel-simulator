@@ -47,7 +47,7 @@ const roleBriefs={
 };
 const introSymbols={budget:'$',time:'◷',energy:'▰',goal:'◎'};
 function start(){
- if(chosen!=='student'){document.getElementById('soon').showModal();return;}
+ if(chosen==='business'){document.getElementById('soon').showModal();return;}
  pendingStart=true;const brief=roleBriefs[chosen];$('role-intro-title').textContent=brief.title;$('role-intro-summary').textContent=brief.summary;
  $('role-intro-facts').innerHTML=brief.facts.map(([type,value,note])=>`<div class="intro-fact ${type==='goal'?'goal-fact':''}"><span class="fact-icon" aria-hidden="true">${introSymbols[type]}</span><div><strong>${value}</strong><p>${note}</p></div></div>`).join('');
  $('role-intro-pressure').textContent=brief.pressure;$('role-intro').showModal();
@@ -176,3 +176,55 @@ function goBack(){
  const v=checkpoint.view;showGame();scene(v.id,v.place,v.title,v.text,v.photo,v.options,v.visit);
 }
 $('go-back').onclick=goBack;
+
+function friendNewbury(){scene('friend-newbury','Newbury Street','10:00 · Out of the hotel','You leave the hotel with no fixed plan. Your friend spots a matcha queue; you want to browse the shops. You share $240 for the day and need to return before midnight.','newbury',[
+ option('Queue together for two matchas',16,()=>friendStart(16,60,'together'),'matcha'),
+ option('Look around while your friend queues',8,()=>friendStart(8,45,'apart')),
+ option('Suggest coffee instead',8,()=>friendStart(8,25,'coffee'),'drink')],'Newbury Street');}
+function friendStart(cost,min,preference){state.friendPreference=preference;if(apply({cost,min,energy:-8,d:10,item:preference==='coffee'?'drink':'matcha',note:preference==='apart'?'Explored separately on Newbury Street':'Started the day on Newbury Street'}))friendCommon();}
+function friendCommon(){scene('friend-common','Boston Common','Lunch in Boston Common','You brought sandwiches from the hotel and find a bench for lunch. A squirrel is watching from the grass as you set down your bag.','common',[option('Unpack your lunch',0,()=>{if(apply({min:30,energy:-6}))emergency();})],'Boston Common');}
+function resolveFriendSquirrel(kind){if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();state.lostLunch=kind!=='protect';if(apply({min:kind==='protect'?20:30,energy:kind==='protect'?10:-10,d:10,item:kind==='photo'?'squirrel':null,note:kind==='protect'?'Saved your shared lunch':'Lost most of your shared lunch'}))friendMarket();}
+function friendMarket(){scene('friend-market','Quincy Market','Choosing food together',state.lostLunch?'Most of your lunch is gone, so you need more food. You want a proper meal; your friend wants to try a little of everything.':'After your picnic, you browse Quincy Market. Your friend wants to try several snacks, while you would rather choose one thing.','market',[
+ option('Pick a few things to share',24,()=>friendFood(24,50,'share'),'chowder'),
+ option('Order separately and meet outside',36,()=>friendFood(36,40,'apart'),'lobster'),
+ option('Let your friend choose this time',30,()=>friendFood(30,55,'compromise'),'sandwich')],'Quincy Market');}
+function friendFood(cost,min,choice){state.foodChoice=choice;if(apply({cost,min,energy:20,d:10,item:choice==='apart'?'lobster':choice==='compromise'?'sandwich':'chowder',tag:choice==='share'?'careful':'collect',note:'Food at Quincy Market: '+choice})){if(apply({min:40,energy:-12}))friendSeaport();}}
+function friendSeaport(){if(!state.seaportAwarded){state.seaportAwarded=true;if(!apply({d:10}))return;}scene('friend-seaport','Seaport','Whales or the waterfront?','You want to go whale watching. Your friend would rather stay on shore and is worried about seasickness. The boat trip takes most of the afternoon.','seaport',[
+ option('Talk your friend into joining you',140,()=>friendBoat(140,false),'whale'),
+ option('Go alone; meet at the hotel later',70,()=>friendBoat(70,true),'whale'),
+ option('Stay together and explore Seaport',0,()=>{if(apply({min:45,energy:-10,note:'Stayed on shore in Seaport'}))friendSunset();})],'Seaport');}
+function friendBoat(cost,alone){state.wentWhaling=true;state.alone=alone;if(apply({cost,min:200,energy:-30,d:10,item:'whale',tag:'explore',note:alone?'Went whale watching alone':'Went whale watching together'})){collect('rainbow');surprise('Whales—and a rainbow','A whale surfaces near the boat. Farther out, a rainbow appears over the water. You lift your phone, then notice how much the boat is moving.','whale','Keep this moment',friendSeasick);}}
+function friendSeasick(){
+ state.scene='friend-seasick';state.progress=62;update();resolved=false;paused=false;remaining=6;$('event-title').textContent='You feel seasick';$('emergency').querySelector('p:not(.label)').textContent='The horizon tilts again. What do you do?';$('event-choices').replaceChildren();
+ [['rest','Put the phone away and sit down'],['help','Ask for help'],['photo','Take one last photo']].forEach(([k,t])=>{const b=document.createElement('button');b.className='choice';b.textContent=t;b.onclick=()=>resolveSeasick(k);$('event-choices').append(b);});
+ $('emergency').querySelector('.timer-footer span').textContent='No answer: lose extra energy.';$('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveSeasick('timeout');}},1000);
+}
+function resolveSeasick(choice){if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();const loss=choice==='rest'?-6:choice==='help'?-8:-22;
+ if(apply({min:15,energy:loss,note:choice==='photo'?'Kept photographing despite seasickness':'Stopped to manage seasickness'})){surprise('Back on land','The boat completes its scheduled trip. You return to the hotel and rest; the remaining sightseeing plans will have to wait.','boat-return','Rest at the hotel',()=>{if(apply({cost:4.8,min:90,energy:20,note:'Returned to the hotel and rested after the boat trip'}))friendEvening();});}}
+function friendSunset(){scene('friend-sunset','Seaport','The waterfront at sunset','You decide to spend the afternoon on the waterfront and stay for sunset. There is time to rest, explore, or find somewhere for a drink.','sunset',[
+ option('Sit down and watch the sunset',0,()=>friendSunsetChoice(60,8,15,'careful')),
+ option('Walk farther for a good photo',0,()=>friendSunsetChoice(65,-18,20,'explore'),'boston'),
+ option('Get two drinks and stay a while',12,()=>friendSunsetChoice(60,10,15,'collect',12),'drink')]);}
+function friendSunsetChoice(min,energy,d,tag,cost=0){min=Math.max(min,17*60+30-state.time);if(apply({cost,min,energy,d,item:'sunset',tag,note:'Watched the Seaport sunset'}))friendEvening();}
+function friendEvening(){state.sealed=true;scene('friend-evening',state.wentWhaling?'Hotel':'Seaport','One more stop?',state.wentWhaling?'Back together at the hotel, you feel better after resting. Your friend shows you Encore on their phone. You missed the rest of your sightseeing plans—are you up for going out again?':'You have finished at the waterfront. Your friend suggests one more stop: Encore. You could go together, or call it a day.','encore',[
+ option('Go to Encore together',18,()=>{if(apply({cost:18,min:45,energy:-12,d:15,item:'encore',note:'Visited Encore together'}))friendCasino();},'encore'),
+ option(state.wentWhaling?'Stay at the hotel':'Head back to the hotel',state.wentWhaling?0:4.8,()=>confirmReturn({cost:state.wentWhaling?0:4.8,min:state.wentWhaling?0:40,energy:state.wentWhaling?0:-6,note:'Finished the day at the hotel'}))]);}
+function friendCasino(){scene('friend-casino','Encore','At Encore','You explore the lobby and stop by the gaming floor. You are both over 21, and your friend suggests trying a small amount.','encore',[
+ option('Just look around, then leave',0,friendReturn),
+ option('Set aside $20 to play',20,()=>casinoBet(20),'chip'),
+ option('Try $50',50,()=>casinoBet(50),'chip')],'Encore');}
+function casinoBet(cost){
+ const jackpot=state.previousBet===20&&cost===50&&!state.blackjackWon;
+ if(!apply({cost,reward:jackpot?500:0,min:90,energy:-6,item:jackpot?'blackjack':'chip',tag:'collect',note:jackpot?'Blackjack! Won $500 after a $50 stake':'Lost $'+cost+' at Encore'}))return;
+ state.casinoRounds++;state.previousBet=cost;
+ if(jackpot){state.blackjackWon=true;surprise('Blackjack!','$500 added to your shared budget. Your friend looks at the cards, then at you: “Are we leaving while we are ahead?”','blackjack','Collect $500',()=>casinoContinue(true));}
+ else casinoContinue(false);
+}
+function casinoContinue(jackpot){scene('friend-bet','Encore','Keep playing?',jackpot?'You have just won $500. You can head back with the winnings, or stay for another round.':'The money you set aside is gone. Your friend looks at you: “Another round, or should we leave?”','encore',[
+ option('Stop here and head back',0,friendReturn),
+ option('Try another $20',20,()=>casinoBet(20),'chip'),
+ option('Try another $50',50,()=>casinoBet(50),'chip')]);}
+function friendReturn(){state.sealed=true;scene('friend-return','Boston','Back to the hotel','You are ready to head back. Choose how to return; your final resources and discoveries will be revealed on arrival.','street',[
+ option('Take the subway together',4.8,()=>confirmReturn({cost:4.8,min:40,energy:-8,note:'Took the subway back to the hotel'})),
+ option('Get a ride together',24,()=>confirmReturn({cost:24,min:30,energy:-3,note:'Got a ride back to the hotel'})),
+ option('Walk back together',0,()=>confirmReturn({min:75,energy:-25,note:'Walked back to the hotel'}))]);}
