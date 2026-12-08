@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-let chosen='student',state,interval,paused=false,remaining=5,resolved=false,afterSurprise,returnAction;
+let chosen='student',state,interval,paused=false,remaining=6,resolved=false,afterSurprise,returnAction;
 const clock=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`;
 const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
 const icons={card:['Postcard','✉'],magnet:['Art magnet','▣'],matcha:['Matcha','🥤'],drink:['Drink','☕'],squirrel:['Squirrel photo','🐿'],sandwich:['Sandwich','🥪'],snack:['Pastry','🥐'],dinner:['Sandwich meal','🥪'],chowder:['Clam Chowder','🥣'],lobster:['Lobster roll','🦞'],boston:['Boston photo','📷'],kitty:['Hello Kitty plush','🎀'],ticket:['Bus ticket','🎫']};
@@ -51,11 +51,11 @@ function lunchPlan(){scene('lunch-plan','Newbury Street','Time for lunch','It is
 function common(){scene('common','Boston Common','Lunch in the park','You find a bench and take out your lunch. As you open the bag, a squirrel grabs some food. It has not gone far—you need to react.','common',[
  option('Open your lunch bag',0,emergency)],'Boston Common');}
 function emergency(){
- resolved=false;paused=false;remaining=5;$('event-title').textContent='A squirrel grabbed your lunch!';$('emergency').querySelector('p:not(.label)').textContent='It is still nearby. What do you do?';$('event-choices').innerHTML='';
+ resolved=false;paused=false;remaining=6;$('event-title').textContent='A squirrel grabbed your lunch!';$('emergency').querySelector('p:not(.label)').textContent='It is still nearby. What do you do?';$('event-choices').innerHTML='';
  [['protect','Protect the rest'],['chase','Try to get it back'],['photo','Take a photo']].forEach(([id,text])=>{let b=document.createElement('button');b.className='choice';b.textContent=text;b.onclick=()=>resolveEvent(id);$('event-choices').append(b);});
  $('emergency').querySelector('.timer-footer span').textContent='No answer: lose most of your lunch.';$('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveEvent('timeout');}},1000);
 }
-function drawTimer(){$('countdown').textContent='00:0'+remaining;$('timer-fill').style.width=remaining/5*100+'%';}
+function drawTimer(){$('countdown').textContent='00:0'+remaining;$('timer-fill').style.width=remaining/6*100+'%';}
 function resolveEvent(kind){if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();
  const protectedFood=kind==='protect';state.fullLunch=protectedFood;if(!apply({min:protectedFood?25:30,energy:protectedFood?20:-3,d:10,item:kind==='photo'?'squirrel':null,note:protectedFood?'Saved most of your lunch':kind==='photo'?'Photographed the squirrel; lost most of your lunch':'The squirrel took most of your lunch'}))return;
  if(protectedFood){state.feedback='Lunch saved. After a rest, you are ready to move on.';transport();}else supplement();}
@@ -102,5 +102,4 @@ document.querySelectorAll('[data-character]').forEach(b=>{b.onclick=()=>{chosen=
 $('start').onclick=start;$('replay').onclick=()=>{$('recap').hidden=true;$('welcome').hidden=false;$('traveler-label').textContent='CHOOSE YOUR TRAVELER';};
 $('pause-timer').onclick=()=>{paused=!paused;$('pause-timer').textContent=paused?'Resume':'Pause';};$('emergency').addEventListener('cancel',e=>e.preventDefault());
 [['open-how-to','how-to-dialog'],['open-about','about-dialog'],['open-behind','behind-dialog']].forEach(([a,b])=>{$(a).onclick=()=>$(b).showModal();});
-$('how-to-dialog').querySelector('ul').innerHTML='<li><strong>Choose your traveler.</strong> Each traveler has different resources, priorities, and a way to finish the day.</li><li><strong>Make your own itinerary.</strong> Choose where to go, what to eat, and how to get around. Prices are shown; time and energy change after each action.</li><li><strong>Explore and make it back.</strong> Reach 60% Discovery and your destination on time, with money and energy remaining.</li><li><strong>Expect surprises.</strong> Discoveries become keepsakes. Timed emergencies need a quick decision; you can pause the countdown.</li><li><strong>Trust your judgment.</strong> Budget and Discovery are hidden for the final decisions, then revealed in your Trip Recap.</li>';
 $('start').textContent='Start your day';$('sealed-note').textContent='Budget and Discovery will be revealed on arrival.';

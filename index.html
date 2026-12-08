@@ -9,11 +9,19 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=VT323&amp;display=swap"
     >
-    <link rel="stylesheet" href="styles/styles.css" />
-    <script src="scripts/scripts.js" defer></script>
+    <link rel="stylesheet" href="styles/styles.css?v=cover-1" />
+    <link rel="stylesheet" href="styles/cover.css?v=cover-1" />
+    <script src="scripts/scripts.js?v=cover-1" defer></script>
+    <script src="scripts/cover.js?v=cover-1" defer></script>
   </head>
   <body>
-    <main class="app">
+    <main id="cover" class="cover-app">
+<header class="cover-top"><div class="cover-brand">ONE DAY<br><span>IN BOSTON</span></div><img class="cover-logo" src="images/boston-townie-logo.jpg" alt="Boston"></header>
+<section class="cover-main"><div class="cover-copy"><p class="cover-eyebrow">TRAVEL SIMULATOR</p><h1>ONE DAY<br>IN <em>BOSTON</em></h1><p class="cover-description">Real places. Unexpected turns.<br>See where your choices take you.</p><button id="enter-travelers" class="cover-start">Start Exploring</button></div>
+<div class="cover-photo"><img src="images/cover-ai-original-view.png" alt="Boston at dusk across the river"><figcaption><span>Boston, Massachusetts</span><span>★</span></figcaption><span class="cover-stamp">ONE DAY PASS</span><figure class="cover-skyline"><img src="images/boston-skyline.png" alt="Boston skyline silhouette"><figcaption>Boston, Massachusetts <span>★</span></figcaption></figure></div></section>
+<footer class="cover-bottom"><nav class="cover-links" aria-label="About the simulator"><button id="open-how-to">How to Play</button><button id="open-about">About Boston</button><button id="open-behind">Behind the Trip</button></nav><div class="cover-signature"><img src="images/lobster-progress.svg" alt=""><span class="cover-colors"></span></div></footer>
+</main>
+    <main class="app" hidden>
       <header class="topbar">
         <a class="brand" href="index.html">ONE DAY<br> <span>IN BOSTON</span></a>
         <p class="header-description">TRAVEL SIMULATOR</p>
@@ -27,10 +35,6 @@
         <div class="welcome-heading">
           <div class="welcome-copy">
             <h1>One day in Boston</h1>
-            <nav class="intro-links">
-              <button id="open-how-to" class="info-button" >How to play</button>
-              <button id="open-about" class="info-button">About Boston</button><button id="open-behind" class="info-button">Behind the Trip</button>
-            </nav>
             <p>Choose a traveler, explore the city, and return on time.</p>
         </div>
 
@@ -172,7 +176,7 @@
       <p class="label">! UNEXPECTED EVENT</p>
       <h2 id="event-title">A squirrel took your snack.</h2>
       <p>It stops nearby. What do you do?</p>
-      <div class="timer-label"><span>CHOOSE WITHIN 5 SECONDS</span><span id="countdown">00:05</span></div>
+      <div class="timer-label"><span>CHOOSE WITHIN 6 SECONDS</span><span id="countdown">00:06</span></div>
       <div class="timer-track">
         <div id="timer-fill"></div>
       </div>
@@ -198,30 +202,16 @@
     </dialog>
     <dialog id="how-to-dialog" class="info-dialog">
       <h2 id="how-to-title">How to play</h2>
-      <ul class="instructions">
-        <li><strong>Choose your traveler.</strong>Each character has a different budget and deadline.</li>
-        <li><strong>Make your choices.</strong>Prices are shown in advance. Time and energy change after each action.</li>
-        <li>
-          <strong>Explore and return.</strong>
-          Reach 60% Discovery, keep money and energy remaining, and arrive at your hotel or airport on time.
-        </li>
-        <li>
-          <strong>Watch for surprises.</strong>
-          Some events give you 5 seconds to choose. You can pause the timer; no answer triggers a default outcome.
-        </li>
-        <li>
-          <strong>Remember your spending.</strong>
-          Budget and Discovery are hidden for the final choices and revealed in your trip recap.
-        </li>
-      </ul>
+      <ul class="instructions"><li><strong>Your goal</strong><span>Reach your traveler’s Discovery target and return on time, with money and energy left.</span></li><li><strong>Your choices</strong><span>Choose stops, food, and transport. Each choice changes your resources.</span></li><li><strong>Your collection</strong><span>Collect keepsakes along the way—including a T sticker when you ride the subway.</span></li><li><strong>Watch for surprises</strong><span>Emergencies give you 6 seconds; you can pause. Budget and Discovery are hidden near the end.</span></li></ul>
       <form method="dialog" class="info-actions">
         <button class="workflow">Got it</button>
       </form>
     </dialog>
     <dialog id="about-dialog" class="info-dialog">
-      <h2 id="about-title">About Boston</h2>
+      <h2 id="about-title">About Boston</h2><div class="boston-intro"><p>Boston is the capital of Massachusetts, on the northeastern coast of the United States in the New England region. One of the country’s oldest cities, it is known for its role in the American Revolution, its universities and museums, and a passionate sports culture.</p><p>For visitors, the city brings together historic streets and a lively waterfront. Follow the Freedom Trail, explore the shops and cafés of Back Bay, visit the Museum of Fine Arts, or stroll through Boston Common. Along the way, try New England clam chowder or a lobster roll, then head to the harbor for skyline views.</p></div><p class="source-credit">Based on City of Boston and Meet Boston visitor information.<br><a href="https://www.boston.gov/visiting-boston" target="_blank" rel="noopener">Official visitor guide ↗</a> · <a href="https://www.meetboston.com/explore/" target="_blank" rel="noopener">Explore Boston ↗</a></p>
+
       <form method="dialog" class="info-actions">
-        <button class="workflow">Back to travelers</button>
+        <button class="workflow">Back</button>
       </form>
     </dialog>
   <dialog id="behind-dialog" class="info-dialog"><h2>Behind the Trip</h2><form method="dialog" class="info-actions"><button class="workflow">Back</button></form></dialog>
