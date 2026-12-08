@@ -1,11 +1,12 @@
 // Language switch: translate the interface without changing game state.
 const chineseText={
+"Finish with energy left.":"保留体力，完成返程","Keep enough energy for your return.":"留下足够的体力返回。","Food and rest restore energy.":"食物和休息可以恢复体力。","Return bus ticket paid. Save enough for your trip back.":"回程巴士票已支付。记得留出返程费用。","Shared total: $240. Save enough for your trip back.":"两人共用 $240。记得留出返程费用。","For one traveler. Save enough for your airport ride.":"单人预算。记得留出去机场的车费。","Meet you outside":"在门口会合","You return as your friend picks up their matcha. They show you the drink; you show them what you found.":"你回来时，朋友刚取到抹茶。朋友展示饮料，你展示逛街的新发现。","After the 30-minute queue, you get your matchas and find a spot outside for the first sip.":"排队约 30 分钟后，你们拿到抹茶，在门口找到地方喝上第一口。","No money left":"余额归零","The last chips are gone. Your friend checks the balance: there is nothing left for the journey back. Your trip ends here.":"最后的筹码也输掉了。朋友查看余额，连返程费用也没有了。今天的行程到此结束。","See trip recap":"查看旅行总结","You win $500. Your friend pulls you away from the table: “We are heading back to the hotel!”":"你赢得了 $500。朋友拉你离开赌桌：“我们现在就回酒店！”","Take the winnings and head back":"收下奖金，返回酒店","Another round?":"再来一局？","That’s our ride home.":"那是我们的返程钱。","Your friend checks the balance. Less than $30 left—and you still need to get back to the hotel.":"朋友看了看余额：不到 $30 了，你们还得回酒店。","Save the money and leave":"留住剩下的钱，离开","Keep $4.80 for the subway; bet the rest":"留 $4.80 地铁费，其余再赌","One last bet—all in":"最后一赌，全部押上","No answer: save the money and leave.":"未选择：留住剩下的钱，离开。","The subway home":"坐地铁回酒店","You saved exactly enough for two subway fares. The journey takes about an hour; your friend is already checking the route.":"剩下的钱刚好够两张地铁票。回程约一小时，朋友已经开始查路线。","Take the subway back to the hotel":"乘地铁返回酒店","You leave the hotel with no fixed plan. Your friend spots a matcha shop with a 30-minute queue; you want to browse nearby shops. You share $240 and need to return before midnight.":"你们没有固定计划就出了酒店。朋友看到一家需要排队约 30 分钟的抹茶店，你更想逛附近商店。两人共用 $240，需要在午夜前返回。","You explore the lobby and stop by the gaming floor. You are both over 21. Your friend stops beside a table: “Just one round?”":"你们逛过大堂，来到游戏区。两人都已满 21 岁，朋友在桌边停下：“就玩一局？”","The dealer takes your chips. Your friend leans closer: “Another round, or should we leave?”":"筹码被收走了。朋友凑过来：“再来一局，还是走？”","Another stack disappears. Your friend stops smiling: “We still need to get back.”":"又一摞筹码消失了。朋友收起笑容：“我们还得回去呢。”","You reach for more chips. Your friend puts their phone beside them, showing the time.":"你又伸手拿筹码。朋友把显示着时间的手机放在桌边。",
 "Boston Green Line train":"波士顿绿线列车",
 "After a few hours on the bus, you are a little tired—but you have been looking forward to the Museum of Fine Arts (MFA). Your lunch is packed, and your bus home leaves at 20:00.":"坐了几个小时的巴士，身体有些疲惫，但你已经期待波士顿美术博物馆（MFA）很久了。你带好了午餐，回程巴士晚上 8 点发车。","Subway to the Museum of Fine Arts":"乘地铁前往波士顿美术博物馆","Museum of Fine Arts":"波士顿美术博物馆","At the Museum of Fine Arts":"在波士顿美术博物馆","It is time for lunch. You could eat in Boston Common, a public park, or have your packed lunch and head toward Quincy Market.":"该吃午饭了。可以在波士顿公园（Boston Common）坐下吃自带午餐，或吃完后前往昆西市场。","Have lunch in Boston Common park":"在波士顿公园吃午餐","Boston Common (park)":"波士顿公园","You brought sandwiches from the hotel and find a bench in Boston Common park. A squirrel watches from the grass as you set down your bag.":"你们带着酒店准备的三明治，在波士顿公园找到一张长椅。放下包时，一只松鼠正在草地上看着你们。","Getting around":"选择交通方式",
   "per person ·": "每人 ·",
   "2 travelers": "两人同行",
 "Boston is the capital of Massachusetts, on the northeastern coast of the United States in the New England region. One of the country’s oldest cities, it is known for its role in the American Revolution, its universities and museums, and a passionate sports culture.":"波士顿是美国马萨诸塞州的首府，位于美国东北海岸的新英格兰地区。作为美国历史最悠久的城市之一，它以在美国独立革命中的重要地位、众多大学与博物馆，以及热情浓厚的体育文化而闻名。","For visitors, the city brings together historic streets and a lively waterfront. Follow the Freedom Trail, explore the shops and cafés of Back Bay, visit the Museum of Fine Arts, or stroll through Boston Common. Along the way, try New England clam chowder or a lobster roll, then head to the harbor for skyline views.":"对游客而言，波士顿既有历史街巷，也有充满活力的海滨。你可以沿自由之路探访历史，在后湾区逛商店与咖啡馆，参观波士顿美术博物馆，或漫步波士顿公园。途中不妨尝尝新英格兰蛤蜊浓汤或龙虾卷，再到港口欣赏城市天际线。","Based on City of Boston and Meet Boston visitor information.":"根据波士顿市政府及 Meet Boston 旅行资料整理。","Explore Boston ↗":"探索波士顿 ↗",
-"With our rich history, diverse neighborhoods, and legacy of arts, culture, and education, Boston has something for everyone.":"波士顿拥有丰富的历史、多元的街区，以及艺术、文化和教育的深厚传统，每个人都能在这里找到属于自己的精彩。","City of Boston ·":"波士顿市政府 ·","Official visitor guide ↗":"官方旅行指南 ↗","Your goal":"游戏目标","Your choices":"做出选择","Your collection":"旅途收藏","Watch for surprises":"留意意外","Reach your traveler’s Discovery target and return on time, with money and energy left.":"达到角色的探索目标，按时返回，并留有金钱和精力。","Choose stops, food, and transport. Each choice changes your resources.":"选择景点、食物和交通方式，每个决定都会影响资源。","Collect keepsakes along the way—including a T sticker when you ride the subway.":"沿途收集纪念品，乘坐地铁还能获得 T 标志贴纸。","Emergencies give you 6 seconds; you can pause. Budget and Discovery are hidden near the end.":"紧急情况有 6 秒决策时间，可以暂停。最后几步会隐藏预算和探索值。",
+"With our rich history, diverse neighborhoods, and legacy of arts, culture, and education, Boston has something for everyone.":"波士顿拥有丰富的历史、多元的街区，以及艺术、文化和教育的深厚传统，每个人都能在这里找到属于自己的精彩。","City of Boston ·":"波士顿市政府 ·","Official visitor guide ↗":"官方旅行指南 ↗","Your goal":"游戏目标","Your choices":"做出选择","Your collection":"旅途收藏","Watch for surprises":"留意意外","Reach your traveler’s Discovery target and return on time, with money and energy left.":"达到角色的探索目标，按时返回，并留有金钱和精力。","Choose stops, food, and transport. Each choice changes your resources.":"选择景点、食物和交通方式，每个决定都会影响资源。","Collect keepsakes along the way—including a T sticker when you ride the subway.":"沿途收集纪念品，乘坐地铁还能获得 T 标志贴纸。","Emergencies give you 8 seconds; you can pause. Budget and Discovery are hidden near the end.":"紧急情况有 8 秒决策时间，可以暂停。最后几步会隐藏预算和探索值。",
   "Postcard": "明信片",
   "Art magnet": "画作磁贴",
   "Matcha": "抹茶",
@@ -211,7 +212,7 @@ const chineseText={
   ". Food and rest restore energy.": "。食物与休息可以恢复体力。",
   "Collect photos, food, souvenirs, and surprises along the way.": "收集沿途的照片、美食、纪念品和意外惊喜。",
   "Emergencies give you": "紧急事件需要在",
-  "6 seconds": "6 秒内",
+  "8 seconds": "8 秒内",
   ". The timer can be paused.": "作出决定，也可以暂停倒计时。",
   "Budget and Discovery are hidden for the final choices.": "最后几个选择中，预算和探索成果会暂时隐藏。",
   "Choose your traveler.": "选择你的旅行者。",
@@ -223,7 +224,7 @@ const chineseText={
   "Build your collection.": "建立你的旅行收藏。",
   "Souvenirs, food, photos, and unexpected gifts become keepsakes. Ride the subway to collect a Boston T sticker. Your collection comes together in the Trip Recap.": "纪念品、美食、照片和意外赠礼都会成为收藏。乘地铁还能收集 T 标志，最终在旅行总结中一起展示。",
   "Expect surprises.": "迎接意外。",
-  "Discoveries become keepsakes. Timed emergencies give you 6 seconds to decide; you can pause the countdown.": "新发现会成为纪念。紧急事件有 6 秒作出选择，也可以暂停倒计时。",
+  "Discoveries become keepsakes. Timed emergencies give you 8 seconds to decide; you can pause the countdown.": "新发现会成为纪念。紧急事件有 8 秒作出选择，也可以暂停倒计时。",
   "Trust your judgment.": "相信自己的判断。",
   "Budget and Discovery are hidden for the final decisions, then revealed in your Trip Recap.": "最后阶段预算与探索成果暂时隐藏，最终在旅行总结中揭晓。",
   "Your student ID gets you into the MFA for free. After the galleries, you stop at the museum shop: a postcard and an art magnet catch your eye.": "你用学生证免费进入 MFA。参观完展厅，出口商店里的一张明信片和一块画作磁贴吸引了你。",
@@ -290,19 +291,19 @@ const chineseText={
   "Stay at the hotel": "留在酒店",
   "Head back to the hotel": "返回酒店",
   "At Encore": "在 Encore",
-  "You explore the lobby and stop by the gaming floor. You are both over 21, and your friend suggests trying a small amount.":"你们逛过大堂，来到游戏区。两人都已满 21 岁，朋友提议小玩一会儿。",
+
   "Just look around, then leave": "只逛一逛，然后离开",
   "Set aside $20 to play": "拿出 $20 玩一会儿",
   "Try $50": "试试 $50",
-  "Keep playing?": "还要继续吗？",
-  "The money you set aside is gone. Your friend looks at you: “Another round, or should we leave?”": "刚才投入的钱已经输掉了。好友看向你：“再来一轮，还是走？”",
+
+
   "Stop here and head back": "到此为止，准备返回",
-  "Try another $20": "再投入 $20",
-  "Try another $50": "再投入 $50",
+
+
   "Blackjack!": "Blackjack！",
-  "$500 added to your shared budget. Your friend looks at the cards, then at you: “Are we leaving while we are ahead?”": "共同预算增加 $500。好友看着牌，又看看你：“要不要见好就收？”",
-  "Collect $500": "收下 $500",
-  "You have just won $500. You can head back with the winnings, or stay for another round.": "你刚赢了 $500。可以带着奖金回去，也可以再玩一轮。",
+
+
+
   "Back to the hotel": "返回酒店",
   "You are ready to head back. Choose how to return; your final resources and discoveries will be revealed on arrival.": "你们准备返回酒店。选择回程方式，抵达后揭晓最终资源和探索成果。",
   "Take the subway together": "一起乘地铁返回",
@@ -366,7 +367,7 @@ const chineseText={
   "TRAVEL PERSONALITY": "旅行风格",
   "A LITTLE DISCOVERY": "意外收获",
   "! UNEXPECTED EVENT": "！突发事件",
-  "CHOOSE WITHIN 6 SECONDS": "请在 6 秒内选择",
+  "CHOOSE WITHIN 8 SECONDS": "请在 8 秒内选择",
   "CONFIRM YOUR RETURN": "确认回程",
   "Boston": "波士顿",
   "Downtown": "市中心",
@@ -460,7 +461,7 @@ const chineseText={
   "Back to Hotel": "返回酒店",
   "Stay here": "留在这里",
   "No choice: lose the snack and some energy.": "未选择：损失零食与部分体力。",
-  "CHOOSE WITHIN 5 SECONDS": "请在 6 秒内选择",
+  "CHOOSE WITHIN 5 SECONDS": "请在 8 秒内选择",
   "A squirrel took your snack.": "松鼠叼走了你的零食。",
   "It stops nearby. What do you do?": "它停在附近，你要怎么办？",
   "Buy another snack": "再买一份零食",
@@ -486,6 +487,8 @@ function translatedText(source){
  const normalized=source.trim().replace(/\s+/g,' ');
  if(chineseText[normalized])return chineseText[normalized];
  if(!normalized)return source;
+ const bet=normalized.match(/^Play \$(\d+)(.*)$/);if(bet)return '下注 $'+bet[1]+(bet[2]?'，可能输光剩余的钱':'');
+ const round=normalized.match(/^Round (\d+) · Another round\?$/);if(round)return '第 '+round[1]+' 轮 · 再来一局？';
  const stamp=normalized.match(/^(\d{2}:\d{2}\s*·\s*)(.*)$/);
  if(stamp)return stamp[1]+translatedText(stamp[2]);
  if(normalized.startsWith('You reached ')){
