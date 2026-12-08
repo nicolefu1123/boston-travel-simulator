@@ -3317,3 +3317,12 @@ dialog {
 /* A quiet return link uses existing bottom space without shifting the traveler cards. */
 .welcome {position:relative;}
 .welcome-back {position:absolute;left:0;bottom:-8px;border:0;background:transparent;padding:0;color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:3px;}
+
+/* Project story and documents share the existing information dialog. */
+#behind-dialog {width:640px;}
+.behind-copy {font-size:15px;line-height:1.6;}
+.behind-copy h3 {font-size:18px;margin:20px 0 10px;color:#167349;}
+.behind-copy p {font-size:inherit;line-height:inherit;margin:0 0 14px;}
+.project-documents {padding-left:24px;margin:10px 0 20px;}
+.project-documents li + li {margin-top:8px;}
+.project-documents a {color:#167349;text-underline-offset:3px;}
