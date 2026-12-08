@@ -3373,3 +3373,7 @@ dialog {
  .app-language {right:8px;bottom:1px;}
  html[lang="zh-CN"] .character strong {font-family:Georgia,serif;}
 }
+
+/* Let long collections reserve space before the recap statistics at every width. */
+.recap > * {flex-shrink:0;min-width:0;}
+.recap .collection {height:auto;flex-shrink:0;padding-bottom:14px;}

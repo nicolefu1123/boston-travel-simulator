@@ -107,8 +107,12 @@ function returnScene(){if(state.role==='friends'){friendReturn();return;}if(stat
  option('Get a ride back',22,()=>confirmReturn({cost:22,min:30,energy:-4,note:'Get a ride back'})),
  option('One more walk, then take the subway',2.4,()=>confirmReturn({cost:2.4,min:70,energy:-22,d:5,tag:'explore',note:'Explored one more street, then took the subway back'}))]);}
 function confirmReturn(action){returnAction=action;$('return-title').textContent=state.role==='business'?'Head to Logan Airport?':state.role==='friends'?'Back to the hotel?':'Head back to the bus station?';$('return-description').textContent='This will finish your day of exploring.';$('return-dialog').querySelector('p:nth-of-type(3)').textContent='Your final resources and result will be revealed on arrival.';$('cancel-return').textContent='Change my choice';$('confirm-return').textContent='Head back';$('return-dialog').showModal();}
-$('cancel-return').onclick=()=>{$('return-dialog').close();returnAction=null;discardCancelledReturn();returnScene();};
-$('return-dialog').addEventListener('cancel',()=>{returnAction=null;discardCancelledReturn();returnScene();});
+function restoreReturnChoice(){
+ discardCancelledReturn();
+ if(currentView){const v=currentView;scene(v.id,v.place,v.title,v.text,v.photo,v.options,v.visit);}
+}
+$('cancel-return').onclick=()=>{$('return-dialog').close();returnAction=null;restoreReturnChoice();};
+$('return-dialog').addEventListener('cancel',()=>{returnAction=null;restoreReturnChoice();});
 $('confirm-return').onclick=()=>{let a=returnAction;returnAction=null;$('return-dialog').close();if(!a)return;if(a.ride){professionalRide(a.ride.cost,a.ride.min);return;}if(apply(a)){const destination=state.role==='student'?'Bus station':state.role==='friends'?'Hotel':'Logan Airport';state.route.push(destination);if(state.role!=='friends')collect('ticket');finish(state.discovery>=state.goal,state.discovery>=state.goal?'You reached '+destination+' and completed your day of exploring.':'You reached '+destination+', but did not reach the Discovery target.');}};
 function finish(success,reason){
  history=[];currentView=null;clearInterval(interval);document.querySelectorAll('dialog[open]').forEach(x=>x.close());state.scene='recap';state.progress=100;$('game').hidden=true;$('recap').hidden=false;
