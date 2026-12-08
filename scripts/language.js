@@ -482,7 +482,7 @@ const originalText=new WeakMap();
 const originalAttributes=new WeakMap();
 function translatedText(source){
  const normalized=source.trim().replace(/\s+/g,' ');
- if(chineseText[normalized])return source.replace(normalized,chineseText[normalized])===source?chineseText[normalized]:source.replace(normalized,chineseText[normalized]);
+ if(chineseText[normalized])return chineseText[normalized];
  if(!normalized)return source;
  const stamp=normalized.match(/^(\d{2}:\d{2}\s*·\s*)(.*)$/);
  if(stamp)return stamp[1]+translatedText(stamp[2]);
@@ -527,6 +527,17 @@ function refreshLanguage(){
  const hidePicker=!$('cover').hidden;if($('app-language').hidden!==hidePicker)$('app-language').hidden=hidePicker;
  languageObserver.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','alt','aria-label']});
 }
-const languageObserver=new MutationObserver(refreshLanguage);
-document.querySelectorAll('.language-select').forEach(select=>select.addEventListener('change',()=>{selectedLanguage=select.value;refreshLanguage();requestAnimationFrame(fitPhonePhoto);}));
+// Timer ticks and repeated DOM updates share a single translation pass.
+let languageFrame=0;
+function syncLanguagePicker(){
+ const hidePicker=!$('cover').hidden;
+ if($('app-language').hidden!==hidePicker)$('app-language').hidden=hidePicker;
+}
+function scheduleLanguageRefresh(){
+ if(selectedLanguage==='en'){syncLanguagePicker();return;}
+ if(languageFrame)return;
+ languageFrame=requestAnimationFrame(()=>{languageFrame=0;refreshLanguage();});
+}
+const languageObserver=new MutationObserver(scheduleLanguageRefresh);
+document.querySelectorAll('.language-select').forEach(select=>select.addEventListener('change',()=>{selectedLanguage=select.value;refreshLanguage();scheduleLayoutFit();}));
 refreshLanguage();

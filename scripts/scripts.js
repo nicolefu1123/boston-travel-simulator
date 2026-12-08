@@ -52,7 +52,7 @@ function start(){
  $('role-intro-pressure').textContent=brief.pressure;$('role-intro').showModal();
 }
 function beginTrip(){
- history=[];currentView=null;clearInterval(interval);const t=travelers[chosen];state={...t,role:chosen,startTime:t.time,discoveryUnits:0,discovery:0,sealed:false,items:[],route:[chosen==='student'?'Boston bus station':chosen==='friends'?'Hotel':'Downtown'],log:[],tags:{explore:0,collect:0,careful:0},feedback:'',casinoRounds:0};$('traveler-label').textContent=t.label;showGame();if(chosen==='student')arrival();else if(chosen==='friends')friendNewbury();else professionalLunch();
+ history=[];currentView=null;clearInterval(interval);const t=travelers[chosen];state={...t,role:chosen,discoveryUnits:0,discovery:0,sealed:false,items:[],route:[chosen==='student'?'Boston bus station':chosen==='friends'?'Hotel':'Downtown'],log:[],tags:{explore:0,collect:0,careful:0},feedback:''};$('traveler-label').textContent=t.label;showGame();if(chosen==='student')arrival();else if(chosen==='friends')friendNewbury();else professionalLunch();
 }
 function arrival(){scene('arrival','Boston','11:00 · Arriving in Boston','After a few hours on the bus, you are a little tired—but you have been looking forward to the MFA. Your lunch is packed, and your bus home leaves at 20:00.','downtown',[
  option('Take the subway to the MFA',2.4,()=>{if(apply({cost:2.4,min:35,energy:-5,note:'Took the subway to the MFA'}))mfa();}),
@@ -67,17 +67,17 @@ function newbury(){scene('newbury','Newbury Street','On Newbury Street','On Newb
 function leaveNewbury(cost,min,energy,item){if(apply({cost,min,energy,d:10,item,tag:item?'collect':'careful',note:item?'Bought a drink on Newbury Street':'Walked along Newbury Street'})){if(item==='matcha'){surprise('Worth the wait!','You finally try the matcha you have been looking forward to. One sip, and you are glad you stayed.','matcha','Add to my collection',lunchPlan);}else lunchPlan();}}
 function lunchPlan(){scene('lunch-plan','Newbury Street','Time for lunch','It is time for lunch. You could sit down with your packed lunch in Boston Common, or eat your packed lunch and head toward Quincy Market.','street',[
  option('Have lunch in Boston Common',0,()=>{if(apply({min:20,energy:-6}))common();}),
- option('Eat your packed lunch, then head toward Quincy Market',0,()=>{state.fullLunch=true;if(apply({min:30,energy:12,note:'Ate packed lunch and headed toward Quincy Market'}))transport();})]);}
+ option('Eat your packed lunch, then head toward Quincy Market',0,()=>{if(apply({min:30,energy:12,note:'Ate packed lunch and headed toward Quincy Market'}))transport();})]);}
 function common(){scene('common','Boston Common','Lunch in the park','You find a bench and take out your lunch. As you open the bag, a squirrel grabs some food. It has not gone far—you need to react.','common',[
  option('Open your lunch bag',0,emergency)],'Boston Common');}
 function emergency(){
  resolved=false;paused=false;remaining=6;$('event-title').textContent='A squirrel grabbed your lunch!';$('emergency').querySelector('p:not(.label)').textContent='It is still nearby. What do you do?';$('event-choices').innerHTML='';
  [['protect','Protect the rest'],['chase','Try to get it back'],['photo','Take a photo']].forEach(([id,text])=>{let b=document.createElement('button');b.className='choice';b.textContent=text;b.onclick=()=>resolveEvent(id);$('event-choices').append(b);});
- $('emergency').querySelector('.timer-footer span').textContent='No answer: lose most of your lunch.';$('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveEvent('timeout');}},1000);
+ $('emergency').querySelector('.timer-footer span').textContent='No answer: lose most of your lunch.';$('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();$('event-title').focus({preventScroll:true});interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveEvent('timeout');}},1000);
 }
 function drawTimer(){$('countdown').textContent='00:0'+remaining;$('timer-fill').style.width=remaining/6*100+'%';}
 function resolveEvent(kind){if(state.role==='friends'){resolveFriendSquirrel(kind);return;}if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();
- const protectedFood=kind==='protect';state.fullLunch=protectedFood;if(!apply({min:protectedFood?25:30,energy:protectedFood?12:-10,d:12,item:kind==='photo'?'squirrel':null,note:protectedFood?'Saved most of your lunch':kind==='photo'?'Photographed the squirrel; lost most of your lunch':'The squirrel took most of your lunch'}))return;
+ const protectedFood=kind==='protect';if(!apply({min:protectedFood?25:30,energy:protectedFood?12:-10,d:12,item:kind==='photo'?'squirrel':null,note:protectedFood?'Saved most of your lunch':kind==='photo'?'Photographed the squirrel; lost most of your lunch':'The squirrel took most of your lunch'}))return;
  if(protectedFood){state.feedback='Lunch saved. After a rest, you are ready to move on.';transport();}else supplement();}
 function supplement(){scene('supplement','Boston Common','Replacing your lunch','There is not enough food left in your bag. A nearby shop sells sandwiches and pastries, but this was not part of your budget.','common',[
  option('Buy a sandwich',9,()=>{if(apply({cost:9,min:15,energy:15,item:'sandwich',note:'Bought a replacement sandwich'}))transport();},'sandwich'),
@@ -128,7 +128,6 @@ $('pause-timer').onclick=()=>{paused=!paused;$('pause-timer').textContent=paused
 [['open-how-to','how-to-dialog'],['open-about','about-dialog'],['open-behind','behind-dialog']].forEach(([a,b])=>{$(a).onclick=()=>{if(a==='open-how-to'){pendingStart=false;$(b).querySelector('form button').textContent='Got it';}$(b).showModal();};});
 $('role-intro').querySelector('form').addEventListener('submit',()=>{if(pendingStart){pendingStart=false;beginTrip();}});
 $('role-intro').addEventListener('cancel',()=>{pendingStart=false;});
-$('how-to-dialog').querySelector('ul').innerHTML="<li><strong>Your goal</strong><span>Reach your traveler\u2019s Discovery target and return on time, with money and energy left.</span></li><li><strong>Your choices</strong><span>Choose stops, food, and transport. Each choice changes your resources.</span></li><li><strong>Your collection</strong><span>Collect keepsakes along the way\u2014including a T sticker when you ride the subway.</span></li><li><strong>Watch for surprises</strong><span>Emergencies give you 6 seconds; you can pause. Budget and Discovery are hidden near the end.</span></li>";
 $('start').textContent='Start your day';$('sealed-note').textContent='Budget and Discovery will be revealed on arrival.';
 
 // Size only the phone photo to the space left by the current story.
@@ -154,11 +153,19 @@ function fitDesktopStage(){
  app.style.setProperty('--desktop-photo-width',Math.max(180,Math.min(layout.clientWidth/2-16,(Math.max(room,required)-88)*4/3))+'px');
  app.classList.toggle('needs-space',required>room+1);
 }
-const phoneObserver=new ResizeObserver(()=>requestAnimationFrame(()=>{fitPhonePhoto();fitDesktopStage();}));
+// Coalesce resize notifications into one layout pass per animation frame.
+let layoutFrame=0;
+function scheduleLayoutFit(){
+ if(layoutFrame)return;
+ layoutFrame=requestAnimationFrame(()=>{
+  layoutFrame=0;fitPhonePhoto();fitDesktopStage();
+ });
+}
+const phoneObserver=new ResizeObserver(scheduleLayoutFit);
 phoneObserver.observe(document.querySelector('.scene-layout'));
 phoneObserver.observe(document.querySelector('.story'));
-window.addEventListener('resize',()=>{fitPhonePhoto();fitDesktopStage();});
-if(document.fonts)document.fonts.ready.then(()=>{fitPhonePhoto();fitDesktopStage();});
+window.addEventListener('resize',scheduleLayoutFit);
+if(document.fonts)document.fonts.ready.then(scheduleLayoutFit);
 
 $('close-role-intro').onclick=()=>{pendingStart=false;$('role-intro').close();};
 
@@ -184,23 +191,23 @@ function friendNewbury(){scene('friend-newbury','Newbury Street','10:00 · Out o
  option('Queue together for two matchas',16,()=>friendStart(16,60,'together'),'matcha'),
  option('Look around while your friend queues',8,()=>friendStart(8,45,'apart')),
  option('Suggest coffee instead',8,()=>friendStart(8,25,'coffee'),'drink')],'Newbury Street');}
-function friendStart(cost,min,preference){state.friendPreference=preference;if(apply({cost,min,energy:-8,d:10,item:preference==='coffee'?'drink':'matcha',note:preference==='apart'?'Explored separately on Newbury Street':'Started the day on Newbury Street'}))friendCommon();}
+function friendStart(cost,min,preference){if(apply({cost,min,energy:-8,d:10,item:preference==='coffee'?'drink':'matcha',note:preference==='apart'?'Explored separately on Newbury Street':'Started the day on Newbury Street'}))friendCommon();}
 function friendCommon(){scene('friend-common','Boston Common','Lunch in Boston Common','You brought sandwiches from the hotel and find a bench for lunch. A squirrel is watching from the grass as you set down your bag.','common',[option('Unpack your lunch',0,()=>{if(apply({min:30,energy:-6}))emergency();})],'Boston Common');}
 function resolveFriendSquirrel(kind){if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();state.lostLunch=kind!=='protect';if(apply({min:kind==='protect'?20:30,energy:kind==='protect'?10:-10,d:10,item:kind==='photo'?'squirrel':null,note:kind==='protect'?'Saved your shared lunch':'Lost most of your shared lunch'}))friendMarket();}
 function friendMarket(){scene('friend-market','Quincy Market','Choosing food together',state.lostLunch?'Most of your lunch is gone, so you need more food. You want a proper meal; your friend wants to try a little of everything.':'After your picnic, you browse Quincy Market. Your friend wants to try several snacks, while you would rather choose one thing.','market',[
  option('Pick a few things to share',24,()=>friendFood(24,50,'share'),'chowder'),
  option('Order separately and meet outside',36,()=>friendFood(36,40,'apart'),'lobster'),
  option('Let your friend choose this time',30,()=>friendFood(30,55,'compromise'),'sandwich')],'Quincy Market');}
-function friendFood(cost,min,choice){state.foodChoice=choice;if(apply({cost,min,energy:20,d:10,item:choice==='apart'?'lobster':choice==='compromise'?'sandwich':'chowder',tag:choice==='share'?'careful':'collect',note:'Food at Quincy Market: '+choice})){if(apply({min:40,energy:-12}))friendSeaport();}}
+function friendFood(cost,min,choice){if(apply({cost,min,energy:20,d:10,item:choice==='apart'?'lobster':choice==='compromise'?'sandwich':'chowder',tag:choice==='share'?'careful':'collect',note:'Food at Quincy Market: '+choice})){if(apply({min:40,energy:-12}))friendSeaport();}}
 function friendSeaport(){if(!state.seaportAwarded){state.seaportAwarded=true;if(!apply({d:10}))return;}scene('friend-seaport','Seaport','Whales or the waterfront?','You want to go whale watching. Your friend would rather stay on shore and is worried about seasickness. The boat trip takes most of the afternoon.','seaport',[
  option('Talk your friend into joining you',140,()=>friendBoat(140,false),'whale'),
  option('Go alone; meet at the hotel later',70,()=>friendBoat(70,true),'whale'),
  option('Stay together and explore Seaport',0,()=>{if(apply({min:45,energy:-10,note:'Stayed on shore in Seaport'}))friendSunset();})],'Seaport');}
-function friendBoat(cost,alone){state.wentWhaling=true;state.alone=alone;if(apply({cost,min:200,energy:-30,d:10,item:'whale',tag:'explore',note:alone?'Went whale watching alone':'Went whale watching together'})){collect('rainbow');surprise('Whales—and a rainbow','A whale surfaces near the boat. Farther out, a rainbow appears over the water. You lift your phone, then notice how much the boat is moving.','whale','Keep this moment',friendSeasick);}}
+function friendBoat(cost,alone){state.wentWhaling=true;if(apply({cost,min:200,energy:-30,d:10,item:'whale',tag:'explore',note:alone?'Went whale watching alone':'Went whale watching together'})){collect('rainbow');surprise('Whales—and a rainbow','A whale surfaces near the boat. Farther out, a rainbow appears over the water. You lift your phone, then notice how much the boat is moving.','whale','Keep this moment',friendSeasick);}}
 function friendSeasick(){
  state.scene='friend-seasick';state.progress=62;update();resolved=false;paused=false;remaining=6;$('event-title').textContent='You feel seasick';$('emergency').querySelector('p:not(.label)').textContent='The horizon tilts again. What do you do?';$('event-choices').replaceChildren();
  [['rest','Put the phone away and sit down'],['help','Ask for help'],['photo','Take one last photo']].forEach(([k,t])=>{const b=document.createElement('button');b.className='choice';b.textContent=t;b.onclick=()=>resolveSeasick(k);$('event-choices').append(b);});
- $('emergency').querySelector('.timer-footer span').textContent='No answer: lose extra energy.';$('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveSeasick('timeout');}},1000);
+ $('emergency').querySelector('.timer-footer span').textContent='No answer: lose extra energy.';$('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();$('event-title').focus({preventScroll:true});interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveSeasick('timeout');}},1000);
 }
 function resolveSeasick(choice){if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();const loss=choice==='rest'?-6:choice==='help'?-8:-22;
  if(apply({min:15,energy:loss,note:choice==='photo'?'Kept photographing despite seasickness':'Stopped to manage seasickness'})){surprise('Back on land','The boat completes its scheduled trip. You return to the hotel and rest; the remaining sightseeing plans will have to wait.','boat-return','Rest at the hotel',()=>{if(apply({cost:4.8,min:90,energy:20,note:'Returned to the hotel and rested after the boat trip'}))friendEvening();});}}
@@ -219,7 +226,7 @@ function friendCasino(){scene('friend-casino','Encore','At Encore','You explore 
 function casinoBet(cost){
  const jackpot=state.previousBet===20&&cost===50&&!state.blackjackWon;
  if(!apply({cost,reward:jackpot?500:0,min:90,energy:-6,item:jackpot?'blackjack':'chip',tag:'collect',note:jackpot?'Blackjack! Won $500 after a $50 stake':'Lost $'+cost+' at Encore'}))return;
- state.casinoRounds++;state.previousBet=cost;
+ state.previousBet=cost;
  if(jackpot){state.blackjackWon=true;surprise('Blackjack!','$500 added to your shared budget. Your friend looks at the cards, then at you: “Are we leaving while we are ahead?”','blackjack','Collect $500',()=>casinoContinue(true));}
  else casinoContinue(false);
 }
@@ -251,7 +258,7 @@ function professionalWork(){
   const button=document.createElement('button');button.className='choice';button.textContent=text;button.onclick=()=>resolveWork(key);$('event-choices').append(button);
  });
  $('emergency').querySelector('.timer-footer span').textContent='No answer: reply now and finish the file later.';
- $('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();
+ $('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();$('event-title').focus({preventScroll:true});
  interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveWork('later');}},1000);
 }
 function resolveWork(choice){
@@ -261,7 +268,7 @@ function resolveWork(choice){
  else professionalTask(0,5,-3,0,true);
 }
 function professionalTask(cost,min,energy,d,pending){
- state.pendingWork=pending;state.visitedLibrary=cost>0;
+ state.pendingWork=pending;
  if(!apply({cost,min,energy,d,item:cost?'library':null,note:pending?'Postponed the work task':cost?'Worked at Boston Public Library':'Handled the file where you were'}))return;
  if(cost>0){
   state.route.push('Boston Public Library');state.alreadyNewbury=false;
@@ -292,7 +299,7 @@ function professionalRide(cost,min){if(apply({cost,min,energy:-4,note:'Booked a 
 function professionalTraffic(){
  state.scene='professional-traffic';state.progress=96;update();resolved=false;paused=false;remaining=6;$('event-title').textContent='Traffic is building';$('emergency').querySelector('p:not(.label)').textContent='The driver asks whether to follow a suggested detour.';$('event-choices').replaceChildren();
  [['detour','Take the detour · $18'],['stay','Stay on this route · $0'],['driver','Let the driver choose · $0']].forEach(([k,t])=>{let b=document.createElement('button');b.className='choice';b.textContent=t;b.onclick=()=>resolveTraffic(k);$('event-choices').append(b);});
- $('emergency').querySelector('.timer-footer span').textContent='No answer: stay on the current route.';$('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveTraffic('stay');}},1000);
+ $('emergency').querySelector('.timer-footer span').textContent='No answer: stay on the current route.';$('pause-timer').textContent='Pause';drawTimer();$('emergency').showModal();$('event-title').focus({preventScroll:true});interval=setInterval(()=>{if(!paused){remaining--;drawTimer();if(remaining<=0)resolveTraffic('stay');}},1000);
 }
 function resolveTraffic(choice){if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();const action=choice==='detour'?{cost:18,min:15,energy:-4}:choice==='driver'?{min:25,energy:-6}:{min:40,energy:-8};
  if(apply({...action,note:'Airport traffic: '+choice})){state.route.push('Logan Airport');collect('ticket');finish(state.discovery>=state.goal,state.discovery>=state.goal?'You reached Logan on time, with a day in Boston to remember.':'You reached Logan on time, but did not reach the Discovery target.');}}

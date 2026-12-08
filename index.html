@@ -9,10 +9,10 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=VT323&amp;display=swap"
     >
-    <link rel="stylesheet" href="styles/styles.css?v=final-7" />
-    <script src="scripts/scripts.js?v=final-7" defer></script>
+    <link rel="stylesheet" href="styles/styles.css?v=mobile-12" />
+    <script src="scripts/scripts.js?v=mobile-9" defer></script>
     <script src="scripts/cover.js?v=cover-1" defer></script>
-    <script src="scripts/language.js?v=language-5" defer></script>
+    <script src="scripts/language.js?v=cleanup-8" defer></script>
   </head>
   <body>
     <main id="cover" class="cover-app">
@@ -173,7 +173,7 @@
     </main>
     <dialog id="emergency">
       <p class="label">! UNEXPECTED EVENT</p>
-      <h2 id="event-title">A squirrel took your snack.</h2>
+      <h2 id="event-title" tabindex="-1" autofocus>A squirrel took your snack.</h2>
       <p>It stops nearby. What do you do?</p>
       <div class="timer-label"><span>CHOOSE WITHIN 6 SECONDS</span><span id="countdown">00:06</span></div>
       <div class="timer-track">
@@ -201,22 +201,7 @@
     </dialog>
     <dialog id="how-to-dialog" class="info-dialog">
       <h2 id="how-to-title">How to play</h2>
-      <ul class="instructions">
-        <li><strong>Choose your traveler.</strong>Each character has a different budget and deadline.</li>
-        <li><strong>Make your choices.</strong>Prices are shown in advance. Time and energy change after each action.</li>
-        <li>
-          <strong>Explore and return.</strong>
-          Reach 60% Discovery, keep money and energy remaining, and arrive at your hotel or airport on time.
-        </li>
-        <li>
-          <strong>Watch for surprises.</strong>
-          Some events give you 6 seconds to choose. You can pause the timer; no answer triggers a default outcome.
-        </li>
-        <li>
-          <strong>Remember your spending.</strong>
-          Budget and Discovery are hidden for the final choices and revealed in your trip recap.
-        </li>
-      </ul>
+      <ul class="instructions"><li><strong>Your goal</strong><span>Reach your traveler’s Discovery target and return on time, with money and energy left.</span></li><li><strong>Your choices</strong><span>Choose stops, food, and transport. Each choice changes your resources.</span></li><li><strong>Your collection</strong><span>Collect keepsakes along the way—including a T sticker when you ride the subway.</span></li><li><strong>Watch for surprises</strong><span>Emergencies give you 6 seconds; you can pause. Budget and Discovery are hidden near the end.</span></li></ul>
       <form method="dialog" class="info-actions">
         <button class="workflow">Got it</button>
       </form>
