@@ -34,7 +34,7 @@ function scene(id,place,title,text,photo,options,visit){
  state.scene=id;state.progress=cardProgress[state.role]?.[id]??state.progress??0;if(visit&&!state.route.includes(visit))state.route.push(visit);
  currentView={id,place,title,text,photo,options,visit};
  $('scene-location').textContent=place;$('scene-title').textContent=title;$('scene-text').textContent=text;$('place-name').textContent=place;$('photo-time').textContent=clock(state.time);
- $('scene-photo').src='images/'+photo+'.jpg';$('scene-photo').alt=place+' · Original photograph';$('choices').replaceChildren();$('last-change').textContent=state.feedback||'';state.feedback='';
+ $('scene-photo').src=photo==='green-line'?'images/green-line.png':'images/'+photo+'.jpg';$('scene-photo').alt=photo==='green-line'?'Boston Green Line train':place+' · Original photograph';$('choices').replaceChildren();$('last-change').textContent=state.feedback||'';state.feedback='';
  options.forEach(o=>{let b=document.createElement('button');b.className='choice';b.innerHTML=`<span class="option-label">${o.icon?sticker(o.icon):''}<span></span></span><span></span>`;b.querySelector('.option-label span').textContent=o.text;b.lastElementChild.textContent=o.price===null?'':money(o.price);
  if(o.price!==null&&o.price>state.budget&&!state.sealed){b.disabled=true;b.lastElementChild.textContent+=' · Not enough money';}
  b.onclick=()=>{if(state.scene!==id)return;saveCheckpoint();b.disabled=true;o.run();};$('choices').append(b);});update();
@@ -54,10 +54,10 @@ function start(){
 function beginTrip(){
  history=[];currentView=null;clearInterval(interval);const t=travelers[chosen];state={...t,role:chosen,discoveryUnits:0,discovery:0,sealed:false,items:[],route:[chosen==='student'?'Boston bus station':chosen==='friends'?'Hotel':'Downtown'],log:[],tags:{explore:0,collect:0,careful:0},feedback:''};$('traveler-label').textContent=t.label;showGame();if(chosen==='student')arrival();else if(chosen==='friends')friendNewbury();else professionalLunch();
 }
-function arrival(){scene('arrival','Boston','11:00 · Arriving in Boston','After a few hours on the bus, you are a little tired—but you have been looking forward to the MFA. Your lunch is packed, and your bus home leaves at 20:00.','downtown',[
- option('Take the subway to the MFA',2.4,()=>{if(apply({cost:2.4,min:35,energy:-5,note:'Took the subway to the MFA'}))mfa();}),
+function arrival(){scene('arrival','Boston','11:00 · Arriving in Boston','After a few hours on the bus, you are a little tired—but you have been looking forward to the Museum of Fine Arts (MFA). Your lunch is packed, and your bus home leaves at 20:00.','downtown',[
+ option('Subway to the Museum of Fine Arts',2.4,()=>{if(apply({cost:2.4,min:35,energy:-5,note:'Took the subway to the MFA'}))mfa();}),
  option('Take the subway to Newbury Street',2.4,()=>{if(apply({cost:2.4,min:30,energy:-5,note:'Started on Newbury Street; did not visit the MFA'}))newbury();})]);}
-function mfa(){scene('mfa','MFA','At the MFA','Your student ID gets you into the MFA for free. After the galleries, you stop at the museum shop: a postcard and an art magnet catch your eye.','mfa',[
+function mfa(){scene('mfa','Museum of Fine Arts','At the Museum of Fine Arts','Your student ID gets you into the MFA for free. After the galleries, you stop at the museum shop: a postcard and an art magnet catch your eye.','mfa',[
  option('Visit one more gallery',0,()=>leaveMfa(0,160,25,null,'explore')),
  option('Buy a postcard',3,()=>leaveMfa(3,120,18,'card','collect'),'card'),
  option('Buy the postcard and magnet',11,()=>{collect('magnet');leaveMfa(11,120,18,'card','collect');},'magnet')],'MFA');}
@@ -65,10 +65,10 @@ function leaveMfa(cost,min,d,item,tag){if(apply({cost,min,energy:min===160?-30:-
 function newbury(){scene('newbury','Newbury Street','On Newbury Street','On Newbury Street, you spot the matcha shop you saved. The line is about 30 minutes long. You have brought lunch, but a drink sounds good.','newbury',[
  option('Join the matcha line',8,()=>leaveNewbury(8,35,3,'matcha'),'matcha'),option('Get a drink without the wait',4,()=>leaveNewbury(4,10,3,'drink'),'drink'),option('Keep walking',0,()=>leaveNewbury(0,5,-2,null))],'Newbury Street');}
 function leaveNewbury(cost,min,energy,item){if(apply({cost,min,energy,d:10,item,tag:item?'collect':'careful',note:item?'Bought a drink on Newbury Street':'Walked along Newbury Street'})){if(item==='matcha'){surprise('Worth the wait!','You finally try the matcha you have been looking forward to. One sip, and you are glad you stayed.','matcha','Add to my collection',lunchPlan);}else lunchPlan();}}
-function lunchPlan(){scene('lunch-plan','Newbury Street','Time for lunch','It is time for lunch. You could sit down with your packed lunch in Boston Common, or eat your packed lunch and head toward Quincy Market.','street',[
- option('Have lunch in Boston Common',0,()=>{if(apply({min:20,energy:-6}))common();}),
+function lunchPlan(){scene('lunch-plan','Newbury Street','Time for lunch','It is time for lunch. You could eat in Boston Common, a public park, or have your packed lunch and head toward Quincy Market.','street',[
+ option('Have lunch in Boston Common park',0,()=>{if(apply({min:20,energy:-6}))common();}),
  option('Eat your packed lunch, then head toward Quincy Market',0,()=>{if(apply({min:30,energy:12,note:'Ate packed lunch and headed toward Quincy Market'}))transport();})]);}
-function common(){scene('common','Boston Common','Lunch in the park','You find a bench and take out your lunch. As you open the bag, a squirrel grabs some food. It has not gone far—you need to react.','common',[
+function common(){scene('common','Boston Common (park)','Lunch in the park','You find a bench and take out your lunch. As you open the bag, a squirrel grabs some food. It has not gone far—you need to react.','common',[
  option('Open your lunch bag',0,emergency)],'Boston Common');}
 function emergency(){
  resolved=false;paused=false;remaining=6;$('event-title').textContent='A squirrel grabbed your lunch!';$('emergency').querySelector('p:not(.label)').textContent='It is still nearby. What do you do?';$('event-choices').innerHTML='';
@@ -82,7 +82,7 @@ function resolveEvent(kind){if(state.role==='friends'){resolveFriendSquirrel(kin
 function supplement(){scene('supplement','Boston Common','Replacing your lunch','There is not enough food left in your bag. A nearby shop sells sandwiches and pastries, but this was not part of your budget.','common',[
  option('Buy a sandwich',9,()=>{if(apply({cost:9,min:15,energy:15,item:'sandwich',note:'Bought a replacement sandwich'}))transport();},'sandwich'),
  option('Get a pastry for now',5,()=>{if(apply({cost:5,min:10,energy:5,item:'snack',note:'Bought a pastry after losing lunch'}))transport();},'snack')]);}
-function transport(){scene('transport','Downtown','Getting to Quincy Market','You have been walking for a while. Head to Quincy Market, or grab a simple dinner before visiting TD Garden.','downtown',[
+function transport(){scene('transport','Getting around','Getting to Quincy Market','You have been walking for a while. Head to Quincy Market, or grab a simple dinner before visiting TD Garden.','green-line',[
  option('Walk there',0,()=>{if(apply({min:60,energy:-22,d:10,tag:'explore',note:'Found the Boston sign while walking'})){collect('boston');surprise('An unexpected Boston stop','Along the way, you discover a Boston sign and stop for a photo. An unplanned stop, now part of your day.','boston-sign','Keep this photo',market);}}),
  option('Take the subway',2.4,()=>{if(apply({cost:2.4,min:30,energy:-8,note:'Take the subway to Quincy Market'}))market();}),
 
@@ -192,7 +192,7 @@ function friendNewbury(){scene('friend-newbury','Newbury Street','10:00 · Out o
  option('Look around while your friend queues',8,()=>friendStart(8,45,'apart')),
  option('Suggest coffee instead',8,()=>friendStart(8,25,'coffee'),'drink')],'Newbury Street');}
 function friendStart(cost,min,preference){if(apply({cost,min,energy:-8,d:10,item:preference==='coffee'?'drink':'matcha',note:preference==='apart'?'Explored separately on Newbury Street':'Started the day on Newbury Street'}))friendCommon();}
-function friendCommon(){scene('friend-common','Boston Common','Lunch in Boston Common','You brought sandwiches from the hotel and find a bench for lunch. A squirrel is watching from the grass as you set down your bag.','common',[option('Unpack your lunch',0,()=>{if(apply({min:30,energy:-6}))emergency();})],'Boston Common');}
+function friendCommon(){scene('friend-common','Boston Common (park)','Lunch in Boston Common','You brought sandwiches from the hotel and find a bench in Boston Common park. A squirrel watches from the grass as you set down your bag.','common',[option('Unpack your lunch',0,()=>{if(apply({min:30,energy:-6}))emergency();})],'Boston Common');}
 function resolveFriendSquirrel(kind){if(resolved)return;resolved=true;clearInterval(interval);$('emergency').close();state.lostLunch=kind!=='protect';if(apply({min:kind==='protect'?20:30,energy:kind==='protect'?10:-10,d:10,item:kind==='photo'?'squirrel':null,note:kind==='protect'?'Saved your shared lunch':'Lost most of your shared lunch'}))friendMarket();}
 function friendMarket(){scene('friend-market','Quincy Market','Choosing food together',state.lostLunch?'Most of your lunch is gone, so you need more food. You want a proper meal; your friend wants to try a little of everything.':'After your picnic, you browse Quincy Market. Your friend wants to try several snacks, while you would rather choose one thing.','market',[
  option('Pick a few things to share',24,()=>friendFood(24,50,'share'),'chowder'),

@@ -12,3 +12,8 @@ document.querySelector('.app .brand').addEventListener('click', event => {
     coverPage.hidden = false;
   }
 });
+
+document.getElementById('back-to-cover').addEventListener('click', () => {
+  gamePage.hidden = true;
+  coverPage.hidden = false;
+});

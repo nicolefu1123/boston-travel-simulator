@@ -3313,3 +3313,7 @@ dialog {
  .character strong {justify-self:end;text-align:right;}
  .character .budget-scope {text-align:right;}
 }
+
+/* A quiet return link uses existing bottom space without shifting the traveler cards. */
+.welcome {position:relative;}
+.welcome-back {position:absolute;left:0;bottom:-8px;border:0;background:transparent;padding:0;color:var(--muted);font-size:11px;text-decoration:underline;text-underline-offset:3px;}
