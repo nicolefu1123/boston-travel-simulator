@@ -97,17 +97,17 @@ h1 {
 }
 
 .choice:hover {
-  background: #fcf1fa;
+  background: #f6f4e9;
 }
 
 .choice.selected {
-  background: #edcde9;
-  border-color: #96759e;
+  background: #e9efdf;
+  border-color: #697c60;
 }
 
 .choice:active {
-  background: #edcde9;
-  border-color: #96759e;
+  background: #e9efdf;
+  border-color: #697c60;
   transform: translate(2px, 2px);
   box-shadow: none;
 }
@@ -188,15 +188,10 @@ h1 {
 }
 
 .story h1 {
-  font-family: "VT323", monospace;
-  font-weight: normal;
-  line-height: 1.05;
-  font-size: 39px;
-  margin: 10px 0 14px;
-}
 
-.story > p:not(.label) {
-  font-size: 15px;
+  font-weight: normal;
+
+  margin: 10px 0 14px;
 }
 
 .choices {
@@ -212,8 +207,7 @@ h1 {
   align-items: center;
   gap: 14px;
   width: 100%;
-  min-height: 46px;
-  font-size: 14px;
+
 }
 
 .choices .choice span:last-child {
@@ -310,8 +304,7 @@ dialog p {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 24px;
+
   padding: 22px 0 5px;
 }
 
@@ -1034,7 +1027,6 @@ body {
   bottom: 8px;
 }
 
-
 .app {
   width: min(1100px, 100%);
   height: min(760px, calc(100dvh - 36px));
@@ -1371,7 +1363,6 @@ dialog {
     height: 25px;
   }
 }
-
 
 .story h1 {font-family: Inter,Arial,sans-serif;font-size:28px;line-height:1.25;}
 .story > p:not(.label) {font-size:16px;line-height:1.75;}
