@@ -9,14 +9,13 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=VT323&amp;display=swap"
     >
-    <link rel="stylesheet" href="styles/normalize.css" />
     <link rel="stylesheet" href="styles/styles.css" />
     <script src="scripts/scripts.js" defer></script>
   </head>
   <body>
     <main class="app">
       <header class="topbar">
-        <a class="brand" href="index.html">ONE DAY<br><span>IN BOSTON</span></a>
+        <a class="brand" href="index.html">ONE DAY<br> <span>IN BOSTON</span></a>
         <p class="header-description">TRAVEL SIMULATOR</p>
         <div class="header-right">
           <div class="townie-logo"><img src="images/boston-townie-logo.jpg" alt="Boston Townie graphic"></div>
@@ -30,7 +29,7 @@
             <h1>One day in Boston</h1>
             <nav class="intro-links">
               <button id="open-how-to" class="info-button" >How to play</button>
-              <button id="open-about" class="info-button">About Boston</button>
+              <button id="open-about" class="info-button">About Boston</button><button id="open-behind" class="info-button">Behind the Trip</button>
             </nav>
             <p>Choose a traveler, explore the city, and return on time.</p>
         </div>
@@ -52,9 +51,9 @@
               </svg>
             </span>
             <span class="character-name">Student traveler</span>
-            <p>Limited budget.<br>A full day to explore.</p>
-            <strong>$85</strong>
-            <small>09:00–21:00 · Return to hotel</small>
+            <p>A plan and a tight budget.<br> Loves landmarks and souvenirs.</p>
+            <strong>$45</strong>
+            <small>11:00–20:00 · Return bus</small>
           </button>
 
           <button class="character choice" data-character="friends">
@@ -64,9 +63,9 @@
               </svg>
             </span>
             <span class="character-name">Traveling with a friend</span>
-            <p>A shared budget.<br>Different preferences.</p>
+            <p>Spontaneous and curious.<br> Two travelers, different ideas.</p>
             <strong>$150</strong>
-            <small>09:00–21:00 · Return to hotel</small>
+            <small>10:00 · Return to hotel</small>
           </button>
 
           <button class="character choice" data-character="business">
@@ -76,14 +75,14 @@
               </svg>
             </span>
             <span class="character-name">Working professional</span>
-            <p>More budget.<br>Limited free time.</p>
+            <p>More budget, less time.<br> A flight home tonight.</p>
             <strong>$220</strong>
             <small>12:00–18:00 · Logan Airport</small>
           </button>
         </div>
 
         <div class="start-row">
-          <p>Reach 60% Discovery and arrive before your deadline<br>with budget and energy remaining.</p>
+          <p>Reach 60% Discovery and arrive before your deadline<br>  with budget and energy remaining.</p>
           <button id="start" class="workflow">Start your day</button>
         </div>
       </section>
@@ -111,10 +110,7 @@
         </section>
         <div class="scene-layout">
           <figure class="photo-card">
-            <div
-            class="photo-space"
-            aria-label="Photo area"
-          ></div>
+            <div class="photo-space"><img id="scene-photo" alt=""></div>
             <figcaption>
               <h2 id="place-name">Boston Common</h2>
               <span id="photo-time">10:30</span>
@@ -155,7 +151,7 @@
           <h1 id="recap-title">You made it back.</h1>
           <p id="recap-reason"></p>
         </div>
-        <div id="recap-stats" class="recap-stats"></div>
+        <div id="collection" class="collection"></div><div id="recap-stats" class="recap-stats"></div>
         <div class="recap-columns">
           <div>
             <h2>Your route</h2>
@@ -228,5 +224,8 @@
         <button class="workflow">Back to travelers</button>
       </form>
     </dialog>
-  </body>
+  <dialog id="behind-dialog" class="info-dialog"><h2>Behind the Trip</h2><form method="dialog" class="info-actions"><button class="workflow">Back</button></form></dialog>
+<dialog id="surprise" class="surprise"><p class="label">A LITTLE DISCOVERY</p><h2 id="surprise-title"></h2><img id="surprise-photo" alt=""><p id="surprise-text"></p><button id="surprise-ok" class="workflow">Keep it</button></dialog>
+<dialog id="soon"><h2>This trip is still taking shape</h2><p>This traveler’s story is not available yet. Try the student’s day in Boston for now.</p><form method="dialog" class="info-actions"><button class="workflow">Back to travelers</button></form></dialog>
+</body>
 </html>

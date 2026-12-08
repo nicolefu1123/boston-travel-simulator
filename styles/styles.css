@@ -1372,3 +1372,40 @@ dialog {
   }
 }
 
+
+.story h1 {font-family: Inter,Arial,sans-serif;font-size:28px;line-height:1.25;}
+.story > p:not(.label) {font-size:16px;line-height:1.75;}
+.photo-space {overflow:hidden;}
+.photo-space img {width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block;}
+.intro-links {flex-wrap:wrap;}
+.choices .choice {font-size:15px;min-height:48px;}
+.choice:disabled {opacity:.5;cursor:not-allowed;box-shadow:none;}
+.option-label {display:flex;align-items:center;gap:10px;}
+.sticker {width:42px;height:42px;flex-shrink:0;filter:drop-shadow(1px 2px 0 #bec3b5);transform:rotate(-5deg);}
+.surprise {border:3px solid #267450;background:#f7fbef;}
+.surprise h2 {font-family:Inter,Arial,sans-serif;font-size:26px;}
+#surprise-photo {width:100%;max-height:230px;object-fit:contain;margin-bottom:16px;}
+.surprise .workflow {margin-top:22px;}
+.collection {display:flex;flex-wrap:wrap;gap:10px;min-height:76px;}
+.collect-pin {background:white;border:2px solid #d9d7c9;border-radius:12px;padding:6px;display:flex;align-items:center;gap:5px;font-size:12px;box-shadow:2px 3px 0 #d3d5c8;transform:rotate(var(--tilt));animation:pin-in .35s both;animation-delay:var(--delay);}
+.collect-pin .sticker {width:44px;height:44px;}
+@keyframes pin-in {from {opacity:0;transform:translateY(-15px) rotate(-15deg) scale(.7);}to {opacity:1;transform:rotate(var(--tilt));}}
+.recap {justify-content:flex-start;overflow:auto;gap:16px;}
+#recap-log {max-height:100px;overflow:auto;}
+.resources h2,.journey-labels,.label {font-size:12px;}
+#emergency h2 {font-family:Inter,Arial,sans-serif;font-size:27px;}
+#emergency .timer-label {font-size:12px;}
+#return-dialog h2 {font-family:Inter,Arial,sans-serif;font-size:26px;}
+@media(max-height:700px) and (min-width:761px) {.app {height:auto;min-height:calc(100dvh - 36px);} .game {grid-template-rows:75px minmax(330px,1fr) 40px;} }
+@media(max-width:760px) {.intro-links {gap:7px;} .story h1 {font-size:27px;} .collection {gap:6px;} }
+@media(prefers-reduced-motion:reduce) {.collect-pin {animation:none;}}
+/* Slightly tighter vertical spacing on phones only. */
+@media (max-width:760px) {
+  .app {padding-top:16px;padding-bottom:16px;}
+  .welcome {gap:20px;padding-top:14px;}
+  .scene-layout {gap:22px;margin-top:18px;}
+  .photo-card figcaption {padding-top:10px;padding-bottom:10px;}
+  .choices {gap:10px;margin-top:16px;}
+  .story h1 {margin-top:8px;margin-bottom:10px;}
+  .journey {margin-top:24px;}
+}
