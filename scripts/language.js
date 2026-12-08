@@ -6,6 +6,8 @@ const chineseText={
 "Project Proposal":"项目提案",
 "Wireframe":"线框图",
 "Design Docs":"设计文档",
+"User Report":"用户体验报告",
+"AI Use Disclosure":"AI 使用声明",
 "One Day in Boston is a choice-based travel simulator set in Boston, combining original travel photography with a pixel-inspired, scrapbook-style interface. Real locations become the settings for three traveler stories: a student, two friends, and a working professional.":"One Day in Boston 是一款以波士顿为背景、通过选择推动剧情的旅行模拟游戏，将原创旅行摄影与像素风格、旅行手账式的界面结合。真实地点串起三种旅行故事：学生、结伴出游的朋友，以及工作出差的旅人。",
 "Players build and adjust their day through decisions that affect time, budget, energy, and Discovery. Everyday travel constraints sit alongside playful, unexpected encounters. The final Trip Recap brings together the route, actual choices, collected keepsakes, and a personalized Travel Personality.":"玩家通过影响时间、预算、体力与探索度的决策，规划并调整一天的行程。日常旅行中的限制与有趣的突发事件交织在一起。最终的旅行总结会记录路线、实际选择和收集的纪念物，并呈现个性化的旅行人格。",
 "The project offers a virtual trip that lets players experience how choices and surprises shape a day of travel. It introduces Boston to first-time visitors and gives those familiar with the city a way to revisit their memories. Created during my final semester in Boston, it also preserves my own memories through photographs and stories.":"这个项目提供一段虚拟旅行，让玩家体验选择与意外如何改变一天的旅程。第一次来到波士顿的人可以认识这座城市，熟悉这里的人则能重温记忆。项目创作于我在波士顿的最后一个学期，也通过照片和故事保存了我自己的回忆。",
