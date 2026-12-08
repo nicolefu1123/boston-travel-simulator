@@ -22,7 +22,7 @@ function apply({cost=0,reward=0,min=0,energy=0,d=0,item,tag,note,allowZeroBalanc
  if(note&&/subway/i.test(note))collect('subway');if(item)collect(item);if(tag)state.tags[tag]++;if(note)state.log.push(`${clock(state.time)} · ${note}`);update();
  if(state.budget<=0&&!allowZeroBalance){finish(false,'Your budget has run out. You cannot complete the return journey.');return false;}
  if(state.energy<=0){finish(false,'You have run out of energy and cannot continue today.');return false;}
- if(state.time>state.deadline){finish(false,state.role==='student'?'You missed your 20:00 bus home.':state.role==='business'?'You missed the 18:00 airport arrival deadline for your 20:00 flight.':'Midnight arrived before you made it back. Your one-day trip is over.');return false;}return true;
+ if(state.role!=='friends'&&state.time>state.deadline){finish(false,state.role==='student'?'You missed your 20:00 bus home.':'You missed the 18:00 airport arrival deadline for your 20:00 flight.');return false;}return true;
 }
 function option(text,price,run,icon){return{text,price,run,icon:icon||(/subway/i.test(text)?'subway':null)};}
 const cardProgress={
