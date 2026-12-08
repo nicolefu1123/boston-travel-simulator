@@ -9,17 +9,17 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=VT323&amp;display=swap"
     >
-    <link rel="stylesheet" href="styles/styles.css?v=student-2" />
-    <link rel="stylesheet" href="styles/cover.css?v=cover-1" />
+    <link rel="stylesheet" href="styles/styles.css?v=unified-6" />
     <script src="scripts/scripts.js?v=professional-4" defer></script>
     <script src="scripts/cover.js?v=cover-1" defer></script>
+    <script src="scripts/language.js?v=language-5" defer></script>
   </head>
   <body>
     <main id="cover" class="cover-app">
 <header class="cover-top"><div class="cover-brand">ONE DAY<br><span>IN BOSTON</span></div><img class="cover-logo" src="images/boston-townie-logo.jpg" alt="Boston"></header>
 <section class="cover-main"><div class="cover-copy"><p class="cover-eyebrow">TRAVEL SIMULATOR</p><h1>ONE DAY<br>IN <em>BOSTON</em></h1><p class="cover-description">Real places. Unexpected turns.<br>See where your choices take you.</p><button id="enter-travelers" class="cover-start">Start Exploring</button></div>
 <div class="cover-photo"><img src="images/cover-ai-original-view.png" alt="Boston at dusk across the river"><figcaption><span>Boston, Massachusetts</span><span>★</span></figcaption><span class="cover-stamp">ONE DAY PASS</span><figure class="cover-skyline"><img src="images/boston-skyline.png" alt="Boston skyline silhouette"><figcaption>Boston, Massachusetts <span>★</span></figcaption></figure></div></section>
-<footer class="cover-bottom"><nav class="cover-links" aria-label="About the simulator"><button id="open-how-to">How to Play</button><button id="open-about">About Boston</button><button id="open-behind">Behind the Trip</button></nav><div class="cover-signature"><img src="images/lobster-progress.svg" alt=""><span class="cover-colors"></span></div></footer>
+<footer class="cover-bottom"><nav class="cover-links" aria-label="About the simulator"><button id="open-how-to">How to Play</button><button id="open-about">About Boston</button><button id="open-behind">Behind the Trip</button></nav><div class="cover-signature"><img src="images/lobster-progress.svg" alt=""><span class="cover-colors"></span></div><label class="language-picker cover-language"><span>Language</span><select aria-label="Language" class="language-select"><option value="en">English</option><option value="zh">中文</option></select></label></footer>
 </main>
     <main class="app" hidden>
       <header class="topbar">
@@ -232,5 +232,6 @@
 
 <dialog id="role-intro" class="role-intro" aria-labelledby="role-intro-title">
 <button id="close-role-intro" class="dialog-close" aria-label="Back to traveler selection">×</button><p class="label">BEFORE YOU GO</p><h2 id="role-intro-title"></h2><p id="role-intro-summary"></p><div id="role-intro-facts" class="role-intro-facts"></div><p id="role-intro-pressure" class="role-pressure"></p><div class="role-rules"><p><span aria-hidden="true">◎</span> Keep <strong>money and energy above zero</strong>. Food and rest restore energy.</p><p><span aria-hidden="true">▣</span> Collect photos, food, souvenirs, and surprises along the way.</p><p><span aria-hidden="true">◷</span> Emergencies give you <strong>6 seconds</strong>. The timer can be paused.</p><p><span aria-hidden="true">◈</span> Budget and Discovery are hidden for the final choices.</p></div><form method="dialog" class="info-actions"><button class="workflow">Continue</button></form></dialog>
+<div id="app-language" class="app-language" hidden><label class="language-picker"><span>Language</span><select aria-label="Language" class="language-select"><option value="en">English</option><option value="zh">中文</option></select></label></div>
 </body>
 </html>
